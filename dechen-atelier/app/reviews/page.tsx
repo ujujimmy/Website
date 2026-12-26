@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { pages } from "@/content/copy";
+import { images } from "@/content/images";
 import { reviews, googleUrl } from "@/content/reviews";
 import { PageHead } from "@/components/layout/PageHead";
-import { ReviewsFeature } from "@/components/home/ReviewsFeature";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { whatsappLink, bookingMessage } from "@/content/brand";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, reviewsLd } from "@/lib/seo";
@@ -19,9 +19,9 @@ export default function ReviewsPage() {
   return (
     <>
       <PageHead
-        eyebrow={pages.reviews.eyebrow}
         title={pages.reviews.title}
         lead={pages.reviews.lead}
+        image={images.shears}
         aside={
           <a
             href={googleUrl}
@@ -35,28 +35,37 @@ export default function ReviewsPage() {
       />
 
       <div className="gutter pb-24">
-        <ReviewsFeature />
+        <div className="quotes">
+          {reviews.map((review) => (
+            <figure key={review.author}>
+              <blockquote>
+                &ldquo;{review.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-5 text-muted">
+                <strong className="block font-medium text-ink">{review.author}</strong>
+                {review.service}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
 
-      <section className="bg-paper-2">
+      <section className="bg-pink">
         <div className="gutter py-20 md:py-24">
           <h2 className="t-section max-w-2xl">
             {reviews.length === 2
-              ? "Two reviews, not twenty."
+              ? "Been to see us?"
               : "In their words."}
           </h2>
           <p className="prose-measure mt-6">
-            We would rather publish the ones we can point at than fill a page.
-            If we have done your hair, we would be glad of a line — and if we got
-            something wrong, we would rather hear it from you first.
+            If we have done your hair, we would love to hear how it went.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button href={whatsappLink(bookingMessage)} external>
               Book an appointment
-              <Arrow />
             </Button>
             <Button href="/gallery" variant="line">
-              See the work
+              See looks
             </Button>
           </div>
         </div>

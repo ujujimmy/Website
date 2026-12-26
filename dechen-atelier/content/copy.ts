@@ -19,7 +19,7 @@
 export const home = {
   hero: {
     lines: ["Hair as", "identity."],
-    lead: "A women-led, Tibetan-owned salon in Majnu-ka-Tilla, New Delhi. Colour, extensions and bond repair, from the chair of India's first Master Hair Extensions Trainer.",
+    lead: "A women-led, Tibetan-owned salon in Majnu-ka-Tilla, New Delhi. Hair, spa, skin and make-up, from the chair of India's first Master Hair Extensions Trainer.",
   },
 
   /** The ticker under the hero. Facts only — this is the site's credentials line. */
@@ -38,35 +38,35 @@ export const home = {
     title: "Beauty is healing.",
     body: [
       "DECHEN Salon is built on the belief that beauty is healing, empowering and deeply personal. Rooted in Tibetan values and Buddhist principles, we combine modern hair artistry with mindful, cruelty-free practice.",
-      "In practice that means three things. We tell you what your hair can actually take. We use products that were not tested on anything living. And we price everything in public, so nobody is quoted a number at the till.",
+      "In practice that means three things. We tell you what your hair can actually take. We use products that were not tested on anything living. And we put our prices in public, so nobody is quoted a number at the till.",
     ],
   },
 
   services: {
-    title: "Four chapters.",
-    lead: "Everything we do falls under one of these. Every price is published.",
+    title: "Eight chapters.",
+    lead: "Hair first, then everything around it. Prices are on the page, and anything made to measure is quoted at consultation.",
   },
 
   colour: {
     title: "Colour, matched to you.",
-    body: "Balayage, babylights, ash tones, global colour. We start from your skin tone and how much upkeep you honestly want, not from a photograph — a shade that suits you at the sink and nowhere else is not a result.",
+    body: "Balayage, babylights, ash milk tea tones, global colour. We start from your skin tone and how much upkeep you honestly want, not from a photograph — a shade that suits you at the sink and nowhere else is not a result.",
     shadesNote: "The five families we work through at consultation.",
   },
 
   extensions: {
     title: "Length, done properly.",
-    body: "Tapes, wefts, toppers, clip-ins and fishnet volume, from sixteen inches to thirty. Fitted by the artist who trains other artists to fit them — which mostly shows in what happens to your own hair over the following year.",
+    body: "Keratin fusion bonds from eighteen inches to thirty, plus clip-ons, wigs and hair patches. Fitted by the artist who trains other artists to fit them — which mostly shows in what happens to your own hair over the following year.",
   },
 
   founder: {
     eyebrow: "The founder",
-    title: "Dechen Dolkar.",
+    title: "Dechen Dolkar",
     body: "Fifteen years, a national teaching practice and a chair in Majnu-ka-Tilla. She trained stylists at Toni & Guy and Looks before opening her own room.",
   },
 
   lookbook: {
-    title: "Looks we work from.",
-    lead: "Reference shots, not our own clients — point at one and we'll tell you what it takes on your hair.",
+    title: "Looks",
+    lead: "Illustrative images, not our own clients — point at one and we'll tell you what it takes on your hair.",
     /**
      * Said plainly, because a client who works out for herself that a gallery
      * is stock photography stops believing the prices too. The real work is on
@@ -77,7 +77,7 @@ export const home = {
   },
 
   reviews: {
-    title: "In their words.",
+    title: "Reviews",
   },
 
   visit: {
@@ -90,42 +90,42 @@ export const home = {
 export const pages = {
   services: {
     eyebrow: "Services",
-    title: "What we do.",
-    lead: "Four chapters, every price published. If you are not sure which one you need, send a photograph and we will tell you.",
+    title: "Services",
+    lead: "From a haircut to bridal make-up. Not sure what you need? Send us a photo on WhatsApp.",
   },
   menu: {
     eyebrow: "Price index",
     title: "Every price.",
-    lead: "Cutting and colour are quoted at three artist levels. The products, the care and the time are the same at all three — the difference is who is holding the scissors.",
+    lead: "Haircuts and full colour are quoted at three artist levels. The products, the care and the time are the same at all three — the difference is who is holding the scissors.",
   },
   about: {
     eyebrow: "The salon",
-    title: "What we stand for.",
-    lead: "Eight positions, written down. They are the reason the salon exists in the form it does.",
+    title: "What we believe",
+    lead: "Kind products, honest advice and good careers for young Tibetans.",
   },
   founder: {
     eyebrow: "Founder & Creative Director",
-    title: "Dechen Dolkar.",
-    lead: "India's first Master Hair Extensions Trainer, All-India Educator for Olaplex, Balmain and BBCOS Italy, and the person in the last chair.",
+    title: "Dechen Dolkar",
+    lead: "India's first Master Hair Extensions Trainer, All-India Educator for Olaplex, Balmain and BBCOS Italy, and founder of the salon.",
   },
   team: {
     eyebrow: "The team",
-    title: "Three levels.",
-    lead: "Every artist here works to the same standard and uses the same products. What changes with the level is experience — and that is the only thing you are paying more for.",
+    title: "Our stylists",
+    lead: "You choose who does your hair. The price goes up with experience.",
   },
   gallery: {
     eyebrow: "Lookbook",
-    title: "Looks we work from.",
-    lead: "Colour, cuts and length — ask for any of it by name. These are reference shots rather than photographs of our own clients; the real ones are on Instagram, where you'll also find before-and-afters and reels.",
+    title: "Looks",
+    lead: "Ideas for your next visit. These pictures are illustrative, not our clients. For real results, see our Instagram.",
   },
   reviews: {
     eyebrow: "Reviews",
-    title: "In their words.",
-    lead: "Two clients, named, in full. We would rather show you two real ones than twenty we wrote ourselves.",
+    title: "Reviews",
+    lead: "What clients have told us.",
   },
   visit: {
     eyebrow: "Visit",
-    title: "Two doors in Majnu-ka-Tilla.",
-    lead: "DECHEN Salon and DECHEN Salon & Academy are both in New Aruna Nagar, on one number and one set of hours. Come to whichever is nearer — walk in for a cut, message ahead for anything longer.",
+    title: "Visit us",
+    lead: "Two branches in Majnu-ka-Tilla, with the same phone number and hours. Walk in for a cut, or message ahead for colour, extensions, spa and make-up.",
   },
 } as const;

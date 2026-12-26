@@ -1,4 +1,4 @@
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
@@ -12,7 +12,6 @@ export default function NotFound() {
       <div className="mt-10 flex flex-wrap gap-3">
         <Button href="/">
           Back to the salon
-          <Arrow />
         </Button>
         <Button href="/menu" variant="line">
           Price index

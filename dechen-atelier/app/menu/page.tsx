@@ -1,139 +1,98 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { chapters, retail } from "@/content/menu";
-import { pages } from "@/content/copy";
-import { PageHead } from "@/components/layout/PageHead";
-import { PriceTable } from "@/components/menu/PriceTable";
-import { TierFocus } from "@/components/menu/TierFocus";
-import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
-import { whatsappLink, bookingMessage } from "@/content/brand";
+import { chapters, chapterHasTiers } from "@/content/menu";
+import { images, chapterImage } from "@/content/images";
+import { PriceList, StylistKey } from "@/components/menu/PriceList";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Price index",
+  title: "Prices",
   description:
-    "The complete DECHEN Salon price list: haircuts, blowdry, global colour, highlights, balayage, ash tones, babylights, extensions, Olaplex and hair spa. Majnu-ka-Tilla, New Delhi.",
+    "The complete DECHEN Salon price list: haircuts, styling, global colour, balayage, ash milk tea colour, extensions, nanoplastia, K18, Korean spa, massage, facials, nails and make-up. Majnu-ka-Tilla, New Delhi.",
   alternates: { canonical: "/menu" },
+};
+
+/** Short enough to scan on a phone. */
+const short: Partial<Record<string, string>> = {
+  "cuts-and-styling": "Cuts",
+  "mens-hair": "Men",
+  "hair-color": "Colour",
+  "hair-extensions": "Extensions",
+  "spa-and-massage": "Spa",
 };
 
 export default function MenuPage() {
   return (
-    <>
-      <PageHead
-        eyebrow={pages.menu.eyebrow}
-        title={pages.menu.title}
-        lead={pages.menu.lead}
-      />
+    <div data-prices className="price-page">
+      <header className="gutter price-head">
+        <h1 className="t-page anim-line">
+          <span>
+            <span>Prices</span>
+          </span>
+        </h1>
+        <div className="anim-fade" style={{ animationDelay: "0.2s" }}>
+          <p>
+            Tap the services you want. We add them up, and you send the list to
+            us on WhatsApp to book.
+          </p>
+          <label className="price-find">
+            <span className="sr-only">Search services</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+              <circle cx="7.5" cy="7.5" r="5.5" />
+              <path d="m12 12 4 4" />
+            </svg>
+            <input type="search" data-find placeholder="Search: balayage, facial, massage" autoComplete="off" />
+          </label>
+        </div>
+      </header>
 
-      <div className="gutter pb-24">
-        <TierFocus>
-          {/* Jump links, because this page is long by design. */}
-          <nav aria-label="Index sections" className="mb-12">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {chapters.map((chapter, i) => (
-                <li key={chapter.slug}>
-                  <a href={`#${chapter.slug}`} className="micro link-rule text-muted">
-                    {String(i + 1).padStart(2, "0")} &nbsp; {chapter.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Each chapter uses the site's index grid: its name and number stay
-              pinned in the left margin while its prices scroll past, so it is
-              always clear which chapter a figure belongs to on a page this
-              long. It also caps the table's width — a service name at the far
-              left and a price 1,300px away at the far right is a long way for
-              an eye to travel. */}
-          <div className="flex flex-col gap-20 md:gap-28">
-            {chapters.map((chapter, i) => (
-              <section
-                key={chapter.slug}
-                id={chapter.slug}
-                className="index-grid scroll-mt-36"
-              >
-                <div className="mb-8 flex flex-wrap items-baseline gap-x-6 gap-y-2 lg:sticky lg:top-32 lg:mb-0 lg:h-fit lg:flex-col lg:items-start">
-                  <p className="micro text-lacquer">
-                    {String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h2 className="t-sub lg:mt-2">{chapter.name}</h2>
-                  <Link
-                    href={`/services/${chapter.slug}`}
-                    className="micro link-rule text-muted lg:mt-4"
-                  >
-                    About this
-                  </Link>
-                </div>
-
-                <PriceTable chapter={chapter} />
-              </section>
+      <div>
+        <div className="price-tabs">
+          <div className="gutter" role="group" aria-label="Choose a category">
+            {chapters.map((chapter) => (
+              <button key={chapter.slug} type="button" data-tab={chapter.slug} aria-pressed="false">
+                {short[chapter.slug] ?? chapter.name}
+              </button>
             ))}
           </div>
-        </TierFocus>
+        </div>
 
-        <p className="mt-14 max-w-2xl text-xs leading-relaxed text-muted">
-          Tap any service to enquire on WhatsApp. Prices are in rupees.
-          Extension totals depend on how many strands you need, which we work out
-          together at consultation.
+        {chapters.map((chapter) => {
+          const img = images[chapterImage[chapter.slug]];
+          return (
+            <section key={chapter.slug} data-panel={chapter.slug} className="gutter price-panel" aria-label={chapter.name}>
+              <div className="price-side">
+                <div className="price-picture">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} alt="" width={img.width} height={img.height} loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <div>
+                <h2 className="t-section">{chapter.name}</h2>
+                {chapterHasTiers(chapter) ? <StylistKey /> : null}
+                <PriceList chapter={chapter} />
+              </div>
+            </section>
+          );
+        })}
+
+        <p className="gutter price-none" data-none hidden>
+          Nothing by that name. Try a shorter word, or ask us on WhatsApp.
         </p>
       </div>
 
-      {/* Retail */}
-      <section className="bg-paper-2">
-        <div className="gutter py-20 md:py-24">
-          <div className="index-grid">
-            <Reveal className="micro flex items-baseline gap-3 pb-6 text-muted lg:flex-col lg:gap-2 lg:pb-0">
-              <span className="text-lacquer">05</span>
-              <span>To take home</span>
-            </Reveal>
-
-            <div>
-              <h2 className="t-section max-w-xl">What we send you home with.</h2>
-              <p className="prose-measure mt-6">
-                We only stock what we use in the chair, and we&rsquo;ll tell you
-                honestly if you don&rsquo;t need it.
-              </p>
-
-              <ul className="mt-10 grid gap-x-12 gap-y-8 sm:grid-cols-2">
-                {retail.map((product, i) => (
-                  <Reveal as="li" key={product.name} delay={i * 0.06}>
-                    <div className="border-t border-line pt-5">
-                      <h3 className="t-sub">{product.name}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-muted">
-                        {product.body}
-                      </p>
-                    </div>
-                  </Reveal>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="gutter py-20 md:py-24">
-        <h2 className="t-section max-w-xl">Not sure what you need?</h2>
-        <p className="prose-measure mt-6">
-          Send a photograph of your hair and what you&rsquo;d like. We&rsquo;ll
-          tell you what it takes, what it costs and how long it holds.
-        </p>
-        <div className="mt-9">
-          <Button href={whatsappLink(bookingMessage)} external>
-            Ask on WhatsApp
-            <Arrow />
-          </Button>
-        </div>
-      </section>
+      <p className="gutter price-foot">
+        Prices are in rupees, before tax where it applies. Colour, extensions
+        and texture prices can change with the length and thickness of your
+        hair, and we confirm the final price with you before we start.
+      </p>
 
       <JsonLd
         data={breadcrumbLd([
           { name: "Home", path: "/" },
-          { name: "Price index", path: "/menu" },
+          { name: "Prices", path: "/menu" },
         ])}
       />
-    </>
+    </div>
   );
 }

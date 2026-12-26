@@ -15,6 +15,8 @@
  * into public/img/, run the optimise script, and update the entry here.
  */
 
+import type { Chapter } from "./menu";
+
 export type Img = {
   src: string;
   width: number;
@@ -31,6 +33,37 @@ const img = (
 ): Img => ({ src: `/img/${name}.webp`, width, height, alt });
 
 export const images = {
+  /* Editorial set, December 2026.
+     GENERATED with Higgsfield, not photographs of clients, staff or the salon.
+     The lookbook says so in its introduction. Never caption one as DECHEN's own
+     work; replace them with real photographs as those arrive. */
+  film: img("new-film", 1600, 900, "A woman with long, glossy balayage waves lifting in a light breeze against a baby pink backdrop"),
+  newBalayage: img("new-balayage", 1000, 1250, "Balayage waves from espresso roots to honey ends, seen from behind"),
+  newAsh: img("new-ash", 1000, 1250, "Ash milk tea hair in soft layered waves with a curtain fringe"),
+  newGloss: img("new-gloss", 1000, 1250, "Even chocolate-brown global color in a soft blowout"),
+  newCut: img("new-cut", 1000, 1250, "A shoulder-length layered cut with a wispy fringe"),
+  newMen: img("new-men", 1000, 1250, "A men's textured cut in ash silver"),
+  newWefts: img("new-wefts", 1000, 1250, "Five bundles of extension hair, from espresso to cool blonde, tied with ivory ribbon"),
+  newStraight: img("new-straight", 1000, 1250, "Long, poker-straight dark hair with a high-gloss finish"),
+  newHeadspa: img("new-headspa", 1000, 1250, "A Korean head spa, with fine streams of water falling over the hairline"),
+  newSkin: img("new-skin", 1000, 1250, "Luminous glass skin after a facial, eyes closed"),
+  newCopper: img("new-copper", 1000, 1250, "A copper bowl of water and rose petals beside a linen towel, salt and a brush"),
+  newBridal: img("new-bridal", 1000, 1250, "Soft bridal make-up with a low chignon and white flowers"),
+
+  /* Details, for the page openings. GENERATED, like the set above. */
+  braid: img("pk-braid", 1500, 1000, "Two hands plaiting a client's long dark hair, seen from behind"),
+  shears: img("pk-shears", 1500, 1000, "Cutting shears, a tortoiseshell comb and a lock of black hair on pink silk"),
+  fade: img("pk-fade", 1500, 1000, "A barber blending a fade above the ear with clippers and a comb"),
+  colourBowl: img("pk-colour", 1500, 1000, "A bowl of ash-brown hair colour with a brush, beside three hair swatches"),
+  bonds: img("pk-bonds", 1500, 1000, "Hands fitting a fine extension strand near the root of long dark hair"),
+  oil: img("pk-oil", 1500, 1000, "A dropper bottle of golden hair oil beside a ribbon of straight, glossy hair"),
+  nails: img("pk-nails", 1500, 1000, "Hands with short, glossy pink nails resting on a linen towel beside a rhododendron flower"),
+  makeupTable: img("pk-makeup", 1500, 1000, "Make-up brushes, pressed blush, a gold compact, white flowers and coral beads on pink silk"),
+  laugh: img("pk-laugh", 1600, 900, "A woman laughing as her shoulder-length blow-dry swings"),
+  tea: img("pk-tea", 1500, 1000, "A cup of milk tea and pink rhododendrons in morning light"),
+  handsCut: img("pk-hands-cut", 1000, 1250, "A stylist's hands trimming the ends of straight dark hair"),
+  handsColour: img("pk-hands-colour", 1000, 1250, "Gloved hands painting balayage onto long brown hair"),
+
   /* Portraits and people */
   hero: img(
     "hero",
@@ -175,18 +208,37 @@ export type ImageKey = keyof typeof images;
 
 /** The lookbook grid on /gallery and the scrolling strip on the homepage. */
 export const lookbook: ImageKey[] = [
-  "lookBalayageWarm",
-  "colorBalayage",
-  "lookWaves",
-  "colorBabylights",
-  "cutLayers",
-  "colorAsh",
-  "lookBalayageBronde",
-  "colorMoneyPiece",
-  "lookLayersBlonde",
-  "colorHighlightsFull",
-  "treatmentNanoplastia",
-  "colorHighlightsHalf",
-  "extensionsBundles",
-  "colorMenCap",
+  "newAsh",
+  "newCut",
+  "newStraight",
+  "newMen",
+  "newGloss",
+  "newBridal",
+  "newWefts",
+  "newSkin",
+  "handsColour",
 ];
+
+/** The picture that stands for each service chapter, everywhere it appears. */
+export const chapterImage: Record<Chapter["slug"], ImageKey> = {
+  "cuts-and-styling": "newCut",
+  "mens-hair": "newMen",
+  "hair-color": "newAsh",
+  "hair-extensions": "newWefts",
+  treatments: "newStraight",
+  "spa-and-massage": "newHeadspa",
+  "skin-and-nails": "newSkin",
+  makeup: "newBridal",
+};
+
+/** The wide picture that opens each service page. */
+export const chapterDetail: Record<Chapter["slug"], ImageKey> = {
+  "cuts-and-styling": "shears",
+  "mens-hair": "fade",
+  "hair-color": "colourBowl",
+  "hair-extensions": "bonds",
+  treatments: "oil",
+  "spa-and-massage": "newCopper",
+  "skin-and-nails": "nails",
+  makeup: "makeupTable",
+};

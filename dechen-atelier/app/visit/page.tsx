@@ -11,7 +11,7 @@ import { PageHead } from "@/components/layout/PageHead";
 import { Locations } from "@/components/layout/Locations";
 import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -63,9 +63,10 @@ export default function VisitPage() {
   return (
     <>
       <PageHead
-        eyebrow={pages.visit.eyebrow}
         title={pages.visit.title}
         lead={pages.visit.lead}
+        image={images.tea}
+        focus="65%"
       />
 
       {/* Both branches first: it is the question this page exists to answer. */}
@@ -100,7 +101,6 @@ export default function VisitPage() {
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href={whatsappLink(bookingMessage)} external>
                 Book on WhatsApp
-                <Arrow />
               </Button>
               <Button href={brand.contact.phoneHref} variant="line">
                 Call the salon
@@ -113,7 +113,7 @@ export default function VisitPage() {
                 inside the first screen, so lazy-loading it makes it the
                 largest-contentful-paint element *and* delays it. */}
             <Frame
-              img={images.cutsBanner}
+              img={images.newCopper}
               ratio="portrait"
               sizes="(max-width: 64rem) 100vw, 26rem"
               priority
@@ -127,27 +127,22 @@ export default function VisitPage() {
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
               <h2 className="t-section max-w-lg text-cream">
-                No forms, no booking app.
+                How to book
               </h2>
-              <p className="prose-measure mt-6">
-                Message or call, and a person answers. Tell us roughly what you
-                want, which of the two you&rsquo;d rather come to, and what your
-                hair has had done to it before — that is genuinely all we need to
-                give you a time and a price.
-              </p>
+              <p className="prose-measure mt-6">Send us a WhatsApp message or call. Tell us what you would like and what has been done to your hair before, and we will reply with a time and a price.</p>
             </div>
 
             <div className="grid gap-8 sm:grid-cols-2 lg:pt-2">
               <div className="border-t border-line-dark pt-4">
                 <p className="micro text-brass">Walk in for</p>
                 <p className="mt-3 text-sm leading-relaxed text-dim">
-                  Cuts, blowdries, hair wash and blast dry, a head massage.
+                  Cuts, blow-dries, hair wash and blast dry, a head massage.
                 </p>
               </div>
               <div className="border-t border-line-dark pt-4">
                 <p className="micro text-brass">Message ahead for</p>
                 <p className="mt-3 text-sm leading-relaxed text-dim">
-                  Colour, balayage, extensions, nanoplastia, Olaplex.
+                  Colour, extensions, nanoplastia, spa packages, make-up.
                 </p>
               </div>
             </div>

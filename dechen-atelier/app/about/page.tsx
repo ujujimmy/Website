@@ -5,7 +5,7 @@ import { images } from "@/content/images";
 import { PageHead } from "@/components/layout/PageHead";
 import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -20,21 +20,22 @@ export default function AboutPage() {
   return (
     <>
       <PageHead
-        eyebrow={pages.about.eyebrow}
         title={pages.about.title}
         lead={pages.about.lead}
+        image={images.braid}
+        focus="70%"
       />
 
       {/* The philosophy, in the salon's own words. */}
-      <section className="on-ink">
+      <section className="flush">
         <div className="gutter py-20 md:py-28">
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
             <div>
-              <h2 className="t-section max-w-xl text-cream">
+              <h2 className="t-section max-w-xl ">
                 {philosophy.headline}
               </h2>
               <Reveal delay={0.06}>
-                <p className="t-quote mt-8 max-w-2xl text-cream">
+                <p className="t-quote mt-8 max-w-2xl ">
                   {philosophy.body}
                 </p>
               </Reveal>
@@ -42,7 +43,7 @@ export default function AboutPage() {
 
             <Reveal variant="wipe" delay={0.1}>
               <Frame
-                img={images.treatmentScalp}
+                img={images.newHeadspa}
                 ratio="portrait"
                 sizes="(max-width: 64rem) 100vw, 20rem"
               />
@@ -52,18 +53,16 @@ export default function AboutPage() {
       </section>
 
       {/* The eight pillars, as an index. */}
-      <section className="gutter py-20 md:py-28">
-        <div className="index-grid">
-          <Reveal className="micro flex items-baseline gap-3 pb-8 text-muted lg:sticky lg:top-28 lg:h-fit lg:flex-col lg:gap-2 lg:pb-0">
-            <span className="text-lacquer">02</span>
-            <span>What we stand for</span>
+      <section className="gutter pb-20 md:pb-28">
+        <div className="beside">
+          <Reveal variant="wipe" className="hidden lg:block">
+            <Frame img={images.newStraight} ratio="portrait" sizes="(max-width: 64rem) 100vw, 40vw" />
           </Reveal>
 
           <ol className="flex flex-col">
             {pillars.map((pillar, i) => (
               <Reveal as="li" key={pillar.n} delay={Math.min(i, 4) * 0.04}>
-                <div className="grid gap-x-8 gap-y-2 border-t border-line py-7 lg:grid-cols-[4rem_minmax(0,1fr)]">
-                  <span className="micro pt-1.5 text-muted">{pillar.n}</span>
+                <div className="grid gap-x-8 gap-y-2 border-t border-line py-7 ">
                   <div>
                     <h3 className="t-sub max-w-xl">{pillar.title}</h3>
                     <p className="prose-measure mt-3 text-sm">{pillar.body}</p>
@@ -76,23 +75,19 @@ export default function AboutPage() {
       </section>
 
       {/* Why choose us. */}
-      <section className="bg-paper-2">
+      <section className="bg-pink">
         <div className="gutter py-20 md:py-24">
-          <div className="index-grid">
-            <Reveal className="micro flex items-baseline gap-3 pb-8 text-muted lg:flex-col lg:gap-2 lg:pb-0">
-              <span className="text-lacquer">03</span>
-              <span>Why us</span>
+          <div className="beside">
+            <Reveal variant="wipe">
+              <Frame img={images.newBridal} ratio="portrait" sizes="(max-width: 64rem) 100vw, 40vw" />
             </Reveal>
 
             <div>
-              <h2 className="t-section max-w-xl">Five reasons, honestly.</h2>
+              <h2 className="t-section max-w-xl">Why clients choose us</h2>
               <ul className="mt-10">
                 {whyChoose.map((reason, i) => (
                   <Reveal as="li" key={reason} delay={i * 0.05}>
                     <div className="flex items-baseline gap-6 border-t border-line py-5 last:border-b">
-                      <span className="micro shrink-0 text-lacquer">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <span className="text-base leading-relaxed sm:text-lg">
                         {reason}
                       </span>
@@ -104,7 +99,6 @@ export default function AboutPage() {
               <div className="mt-12 flex flex-wrap gap-3">
                 <Button href="/founder" variant="line">
                   Meet Dechen
-                  <Arrow />
                 </Button>
                 <Button href="/team" variant="line">
                   The team

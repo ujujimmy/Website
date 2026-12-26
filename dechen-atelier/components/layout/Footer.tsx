@@ -2,13 +2,9 @@ import Link from "next/link";
 import { brand, whatsappLink, bookingMessage } from "@/content/brand";
 import { footerNav } from "@/content/nav";
 import { Wordmark } from "./Wordmark";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 
-/**
- * The footer is the last spread of the book: the mark set very large, the
- * contact details a visitor actually came for, and the index of everything
- * else in small type underneath.
- */
+/** Contact details first, then the index of pages. */
 export function Footer() {
   const year = new Date().getFullYear();
 
@@ -17,16 +13,14 @@ export function Footer() {
       <div className="gutter py-16 md:py-20">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="micro mb-5 text-brass">Book by message or phone</p>
             <p className="t-sub display max-w-md text-cream">
-              We answer on WhatsApp, usually within the hour.
+              Book on WhatsApp or by phone
             </p>
           </div>
 
           <div className="flex flex-wrap gap-3">
             <Button href={whatsappLink(bookingMessage)} external>
               WhatsApp
-              <Arrow />
             </Button>
             <Button href={brand.contact.phoneHref} variant="line">
               {brand.contact.phone}
@@ -104,7 +98,7 @@ export function Footer() {
       <div className="gutter flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
         <Wordmark size="lg" className="text-cream" />
         <p className="text-xs text-dim">
-          &copy; {year} {brand.legalName}. {brand.tagline}.
+          &copy; {year} {brand.legalName}. Model pictures are illustrative and do not show our clients or our salon.
         </p>
       </div>
     </footer>

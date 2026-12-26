@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { pages } from "@/content/copy";
-import { tiers } from "@/content/tiers";
+import { tiers, type TierId } from "@/content/tiers";
+import { images, type ImageKey } from "@/content/images";
 import { PageHead } from "@/components/layout/PageHead";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { whatsappLink, serviceMessage } from "@/content/brand";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
@@ -15,59 +16,53 @@ export const metadata: Metadata = {
   alternates: { canonical: "/team" },
 };
 
+/** Hands at work for the first two; Dechen herself for the third. */
+const picture: Record<TierId, ImageKey> = {
+  top: "handsCut",
+  creative: "handsColour",
+  director: "founder",
+};
+
 export default function TeamPage() {
   return (
     <>
       <PageHead
-        eyebrow={pages.team.eyebrow}
         title={pages.team.title}
         lead={pages.team.lead}
+        image={images.bonds}
       />
 
       <div className="gutter pb-20">
-        {tiers.map((tier, i) => (
-          <Reveal key={tier.id} delay={i * 0.06}>
-            <article className="grid gap-x-12 gap-y-6 border-t border-line py-12 lg:grid-cols-[5rem_18rem_minmax(0,1fr)] lg:py-16">
-              <p className="micro text-lacquer">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-
-              <div>
-                <h2 className="t-sub">{tier.name}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  {tier.strapline}
+        {tiers.map((tier) => {
+          const img = images[picture[tier.id]];
+          return (
+            <article key={tier.id} className="tier">
+              <Reveal variant="wipe" className="tier-picture">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              </Reveal>
+              <Reveal>
+                <h2>{tier.name}</h2>
+                <p className="mt-3 text-muted">{tier.strapline}</p>
+                <p className="prose-measure mt-7">{tier.body}</p>
+                <p className="mt-7 max-w-xl leading-relaxed">
+                  <strong className="block font-medium">Perfect for</strong>
+                  {tier.perfectFor}
                 </p>
-              </div>
-
-              <div>
-                <p className="prose-measure">{tier.body}</p>
-
-                <div className="mt-7 border-t border-line-soft pt-4">
-                  <p className="micro text-muted">Perfect for</p>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed">
-                    {tier.perfectFor}
-                  </p>
-                </div>
-
-                <div className="mt-7">
-                  <a
-                    href={whatsappLink(
-                      serviceMessage(`an appointment with a ${tier.name}`),
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="micro link-rule text-lacquer"
-                  >
-                    Book a {tier.name}
-                  </a>
-                </div>
-              </div>
+                <Button
+                  href={whatsappLink(serviceMessage(`an appointment with a ${tier.name}`))}
+                  external
+                  className="mt-9"
+                >
+                  Book a {tier.name}
+                </Button>
+              </Reveal>
             </article>
-          </Reveal>
-        ))}
+          );
+        })}
       </div>
 
-      <section className="bg-paper-2">
+      <section className="bg-pink">
         <div className="gutter py-20 md:py-24">
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
             <div>
@@ -84,7 +79,6 @@ export default function TeamPage() {
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button href="/menu" variant="line">
                   Compare prices
-                  <Arrow />
                 </Button>
                 <Button href="/founder" variant="line">
                   Meet Dechen

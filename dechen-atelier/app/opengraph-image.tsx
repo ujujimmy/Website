@@ -99,7 +99,7 @@ export default function OpengraphImage() {
               lineHeight: 1.35,
             }}
           >
-            A women-led, Tibetan-owned salon. Colour, extensions and bond repair.
+            A women-led, Tibetan-owned salon. Hair, spa, skin and make-up.
           </div>
           <div style={{ fontSize: 34, fontStyle: "italic", color: "#7e2a1e" }}>
             {brand.tagline}

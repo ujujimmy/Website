@@ -5,7 +5,7 @@ import { images } from "@/content/images";
 import { PageHead } from "@/components/layout/PageHead";
 import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { whatsappLink, serviceMessage } from "@/content/brand";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, founderLd } from "@/lib/seo";
@@ -21,7 +21,6 @@ export default function FounderPage() {
   return (
     <>
       <PageHead
-        eyebrow={pages.founder.eyebrow}
         title={pages.founder.title}
         lead={pages.founder.lead}
       />
@@ -87,8 +86,12 @@ export default function FounderPage() {
         </div>
       </section>
 
-      <section className="gutter py-20 md:py-24">
-        <h2 className="t-section max-w-xl">Book the Creative Director.</h2>
+      <section className="gutter beside items-center py-20 md:py-28">
+        <Reveal variant="wipe">
+          <Frame img={images.bonds} ratio="wide" sizes="(max-width: 64rem) 100vw, 40vw" />
+        </Reveal>
+        <div>
+        <h2 className="t-section max-w-xl">Book the Creative Director</h2>
         <p className="prose-measure mt-6">
           Dechen takes a limited number of chairs each week — corrective colour,
           total transformations and advanced extension work. Message ahead.
@@ -99,11 +102,11 @@ export default function FounderPage() {
             external
           >
             Ask for Dechen
-            <Arrow />
           </Button>
           <Button href="/menu" variant="line">
             Creative Director prices
           </Button>
+        </div>
         </div>
       </section>
 

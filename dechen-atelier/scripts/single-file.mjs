@@ -26,9 +26,13 @@ const ROUTES = [
   "/",
   "/services",
   "/services/cuts-and-styling",
+  "/services/mens-hair",
   "/services/hair-color",
   "/services/hair-extensions",
   "/services/treatments",
+  "/services/spa-and-massage",
+  "/services/skin-and-nails",
+  "/services/makeup",
   "/menu",
   "/about",
   "/founder",
@@ -136,35 +140,23 @@ shell = shell
   .replace(/<script[^>]*>[\s\S]*?<\/script>/g, "")
   .replace(/<link[^>]*rel="preload"[^>]*>/g, "");
 
+// The site's own script, unchanged. The film is served beside the preview.
+const siteJs = await readFile("public/site.js", "utf8");
+shell = shell
+  .replaceAll('data-src="/video/hero.mp4"', 'data-src="hero.mp4"')
+  .replace(/(<body[^>]*>)/, "$1<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');setTimeout(function(){document.documentElement.classList.add('ready')},5000)</script>");
+
 const runtime = `
 <script>
 (function () {
   var IMG = ${JSON.stringify(imageMap)};
   var doc = document;
 
-  doc.documentElement.classList.remove('no-js');
-
   /* -- photographs ------------------------------------------------------- */
   doc.querySelectorAll('img[data-img]').forEach(function (el) {
     var src = IMG[el.getAttribute('data-img')];
     if (src) el.src = src;
   });
-
-  /* -- scroll reveals ---------------------------------------------------- */
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var io = reduced ? null : new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.setAttribute('data-shown', '');
-      io.unobserve(e.target);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-
-  function armReveals(scope) {
-    scope.querySelectorAll('[data-reveal]:not([data-shown])').forEach(function (el) {
-      if (io) io.observe(el); else el.setAttribute('data-shown', '');
-    });
-  }
 
   /* -- routing ----------------------------------------------------------- */
   var pages = [].slice.call(doc.querySelectorAll('.pv-page'));
@@ -181,7 +173,7 @@ const runtime = `
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
 
-    armReveals(match);
+    if (window.__dechen) window.__dechen.arm();
     window.scrollTo(0, 0);
   }
 
@@ -190,7 +182,7 @@ const runtime = `
     // Anything not starting with / is an in-page anchor, not a route.
     if (hash && hash.charAt(0) !== '/') {
       var el = doc.getElementById(hash);
-      if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
       return;
     }
     show(hash || '/');
@@ -198,66 +190,11 @@ const runtime = `
 
   window.addEventListener('hashchange', route);
   route();
-
-  /* -- price menu tier filter -------------------------------------------- */
-  doc.querySelectorAll('[data-tier-focus]').forEach(function (group) {
-    group.querySelectorAll('[data-tier-button]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        group.setAttribute('data-tier-focus', btn.dataset.tierButton);
-        group.querySelectorAll('[data-tier-button]').forEach(function (b) {
-          var on = b === btn;
-          b.setAttribute('aria-pressed', String(on));
-          b.className = on
-            ? 'rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-sm bg-plum text-petal'
-            : 'rounded-full px-4 py-2 text-xs font-medium transition-colors sm:text-sm text-muted hover:bg-petal hover:text-ink';
-        });
-      });
-    });
-  });
-
-  /* -- mobile nav --------------------------------------------------------
-     The real header renders this panel from React state, so it is not in the
-     exported HTML. The preview builds a plain one from the desktop links. */
-  var toggle = doc.querySelector('header button[aria-controls="mobile-nav"]');
-  if (toggle) {
-    var links = [].slice.call(doc.querySelectorAll('header nav[aria-label="Main"] a[href^="#/"]'));
-    var seen = {};
-    var panel = doc.createElement('nav');
-    panel.id = 'mobile-nav';
-    panel.setAttribute('aria-label', 'Main');
-    panel.hidden = true;
-    panel.className = 'max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-line bg-petal px-6 pb-10 pt-2 lg:hidden';
-    var list = doc.createElement('ul');
-    list.className = 'flex flex-col';
-    links.forEach(function (a) {
-      var href = a.getAttribute('href');
-      if (seen[href]) return;
-      seen[href] = 1;
-      var li = doc.createElement('li');
-      li.className = 'border-b border-line/70';
-      var copy = doc.createElement('a');
-      copy.href = href;
-      copy.className = 'block py-3.5 font-display text-lg text-ink';
-      copy.textContent = a.textContent.trim();
-      li.appendChild(copy);
-      list.appendChild(li);
-    });
-    panel.appendChild(list);
-    toggle.closest('header').appendChild(panel);
-
-    toggle.addEventListener('click', function () {
-      var open = panel.hidden;
-      panel.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
-    });
-    panel.addEventListener('click', function (e) {
-      if (e.target.tagName === 'A') { panel.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
-    });
-  }
 })();
-</script>`;
+</script>
+<script>${siteJs}</script>`;
 
-shell = shell.replace("</body>", runtime + "</body>");
+shell = shell.replace("</body>", () => runtime + "</body>");
 
 await writeFile(target, shell);
 const { size } = await stat(target);

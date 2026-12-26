@@ -15,10 +15,10 @@ export const brand = {
 
   /** One sentence. Used in metadata, OG cards and JSON-LD. */
   description:
-    "A women-led, Tibetan-owned salon in Majnu-ka-Tilla, New Delhi. Hair colour, extensions, cuts and bond repair by India's first Master Hair Extensions Trainer, using vegan, cruelty-free products.",
+    "A women-led, Tibetan-owned salon in Majnu-ka-Tilla, New Delhi. Hair colour, extensions, Korean spa, facials and make-up, led by India's first Master Hair Extensions Trainer, using vegan, cruelty-free products.",
 
-  url: "https://dechensalon.com",
-  domain: "dechensalon.com",
+  url: "https://dechensalon.in",
+  domain: "dechensalon.in",
 
   contact: {
     /**

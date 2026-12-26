@@ -1,8 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import {
   brand,
   primaryLocation,
@@ -13,80 +9,36 @@ import { nav } from "@/content/nav";
 import { WordmarkLink } from "./Wordmark";
 
 /**
- * A slim bar and a full-screen overlay.
- *
- * The bar carries three things and no more: the way in, the mark, and the way
- * to book. Everything else lives behind "Menu", which is the pattern a hotel or
- * a fashion house uses — it keeps the page edge quiet and lets the navigation
- * be typographically loud when it is actually wanted.
- *
- * The bar always paints its own ground. A header that only becomes visible once
- * scroll state has been read in JavaScript is invisible on first paint and
- * invisible forever if the bundle fails.
+ * A slim bar and a full-screen menu. The bar is clear over the opening film and
+ * solid everywhere else. Opening and closing live in public/site.js.
  */
 export function Nav() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  // Close on navigation. The overlay is outside the routed tree, so nothing
-  // else would.
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-
-    // Hold the page still behind the overlay.
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [open]);
-
   return (
     <>
-      <header className="sticky top-0 z-80 border-b border-line bg-paper">
-        <div className="gutter relative flex h-16 items-center justify-between md:h-20">
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            aria-expanded={open}
-            aria-controls="site-menu"
-            className="micro -ml-1 flex items-center gap-3 p-1 text-ink"
-          >
-            <span aria-hidden="true" className="flex flex-col gap-[5px]">
-              <span className="block h-px w-5 bg-ink" />
-              <span className="block h-px w-5 bg-ink" />
+      <header className="site-head">
+        <div className="gutter">
+          <button type="button" data-menu-open aria-expanded="false" aria-controls="site-menu">
+            <span aria-hidden="true">
+              <i />
+              <i />
             </span>
             Menu
           </button>
-
-          <WordmarkLink className="absolute left-1/2 -translate-x-1/2" />
-
-          <a
-            href={whatsappLink(bookingMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="micro link-rule text-lacquer"
-          >
-            Book
-          </a>
+          <WordmarkLink />
+          <nav aria-label="Quick links">
+            <Link href="/menu">Prices</Link>
+            <a href={whatsappLink(bookingMessage)} target="_blank" rel="noopener noreferrer">
+              Book
+            </a>
+          </nav>
         </div>
       </header>
-
-      <Overlay open={open} onClose={() => setOpen(false)} />
+      <Overlay />
     </>
   );
 }
 
-function Overlay({ open, onClose }: { open: boolean; onClose: () => void }) {
+function Overlay() {
   // Two columns: the five destinations at display size, and everything nested
   // under them listed in small type beside. A menu that needs a second
   // interaction to reveal its real destinations is a menu that hides them.
@@ -109,16 +61,16 @@ function Overlay({ open, onClose }: { open: boolean; onClose: () => void }) {
     <div
       id="site-menu"
       className="overlay on-ink"
-      data-open={open}
+      data-open="false"
       /* Nothing behind a closed panel should be reachable by tab or readable by
          a screen reader. `inert` is the only thing that guarantees both. */
-      inert={!open}
+      inert
     >
       <div className="gutter flex h-16 shrink-0 items-center justify-between md:h-20">
         <span className="micro text-brass">Menu</span>
         <button
           type="button"
-          onClick={onClose}
+          data-menu-close
           className="micro -mr-1 flex items-center gap-3 p-1 text-cream"
         >
           Close
@@ -131,9 +83,9 @@ function Overlay({ open, onClose }: { open: boolean; onClose: () => void }) {
 
       <nav
         aria-label="Site"
-        className="gutter flex min-h-0 flex-1 flex-col justify-center overflow-y-auto py-8"
+        className="gutter flex min-h-0 flex-1 flex-col overflow-y-auto py-8"
       >
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16">
+        <div className="my-auto grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16">
           <ul>
             {primary.map((link, i) => (
               <li key={link.href}>

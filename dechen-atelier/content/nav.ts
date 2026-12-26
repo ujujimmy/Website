@@ -10,15 +10,15 @@ export const nav = [
       blurb: chapter.blurb,
     })),
   },
-  { label: "Price menu", href: "/menu" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Prices", href: "/menu" },
+  { label: "Looks", href: "/gallery" },
   {
     label: "About",
     href: "/about",
     children: [
-      { label: "Our philosophy", href: "/about", blurb: "What we stand for" },
+      { label: "What we believe", href: "/about", blurb: "What we stand for" },
       { label: "Dechen Dolkar", href: "/founder", blurb: "Founder & Creative Director" },
-      { label: "The team", href: "/team", blurb: "Our three stylist tiers" },
+      { label: "Our stylists", href: "/team", blurb: "Our three stylist tiers" },
       { label: "Reviews", href: "/reviews", blurb: "In our clients' words" },
     ],
   },
@@ -36,17 +36,17 @@ export const footerNav = [
   {
     title: "The salon",
     links: [
-      { label: "Our philosophy", href: "/about" },
+      { label: "What we believe", href: "/about" },
       { label: "Dechen Dolkar", href: "/founder" },
-      { label: "The team", href: "/team" },
-      { label: "Gallery", href: "/gallery" },
+      { label: "Our stylists", href: "/team" },
+      { label: "Looks", href: "/gallery" },
       { label: "Reviews", href: "/reviews" },
     ],
   },
   {
     title: "Visit",
     links: [
-      { label: "Full price menu", href: "/menu" },
+      { label: "Prices", href: "/menu" },
       { label: "Find us", href: "/visit" },
     ],
   },

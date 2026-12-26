@@ -25,6 +25,10 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
+    "@fontsource-variable/archivo": "^6.0.0",
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource/marcellus": "^6.0.0",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^26.1.2",
     "@types/react": "^19.2.18",

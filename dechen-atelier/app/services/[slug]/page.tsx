@@ -7,25 +7,17 @@ import {
   chapterHasTiers,
   type Chapter,
 } from "@/content/menu";
-import { images, type ImageKey } from "@/content/images";
+import { images, chapterImage, chapterDetail } from "@/content/images";
 import { PageHead } from "@/components/layout/PageHead";
-import { PriceTable } from "@/components/menu/PriceTable";
-import { TierFocus } from "@/components/menu/TierFocus";
+import { PriceList, StylistKey } from "@/components/menu/PriceList";
 import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button, Arrow } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { whatsappLink, serviceMessage } from "@/content/brand";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
 
 type Params = { params: Promise<{ slug: string }> };
-
-const chapterImage: Record<Chapter["slug"], ImageKey> = {
-  "cuts-and-styling": "cutsBanner",
-  "hair-color": "colorBalayage",
-  "hair-extensions": "extensionsBundles",
-  treatments: "olaplexBeforeAfter",
-};
 
 export function generateStaticParams() {
   return chapters.map((chapter) => ({ slug: chapter.slug }));
@@ -49,44 +41,40 @@ export default async function ChapterPage({ params }: Params) {
   if (!chapter) notFound();
 
   const image = images[chapterImage[chapter.slug]];
-  const others = chapters.filter((other) => other.slug !== chapter.slug);
+  const at = chapters.indexOf(chapter);
+  const others = [...chapters.slice(at + 1), ...chapters.slice(0, at)];
 
   return (
     <>
       <PageHead
-        eyebrow="Services"
         title={chapter.heading}
         lead={chapter.intro}
+        image={images[chapterDetail[chapter.slug]]}
       />
 
-      <div className="gutter">
-        <Reveal variant="wipe">
-          <Frame img={image} ratio="wide" sizes="100vw" />
-        </Reveal>
-      </div>
-
       {/* Prices */}
-      <div className="gutter max-w-5xl py-20 md:py-24">
-        <h2 className="micro mb-8 text-lacquer">Prices</h2>
-        {/* No artist levels in this chapter means nothing for the filter to do,
-            so it isn't shown. */}
-        {chapterHasTiers(chapter) ? (
-          <TierFocus>
-            <PriceTable chapter={chapter} />
-          </TierFocus>
-        ) : (
-          <PriceTable chapter={chapter} />
-        )}
+      <div className="gutter grid gap-14 pt-4 pb-20 md:pb-24 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-20">
+        <Reveal variant="wipe" className="hidden lg:block lg:sticky lg:top-28 lg:order-2 lg:h-fit">
+          <Frame
+            img={image}
+            ratio="portrait"
+            sizes="(max-width: 64rem) 100vw, 24rem"
+          />
+        </Reveal>
+
+        <div className="min-w-0">
+        {chapterHasTiers(chapter) ? <StylistKey /> : null}
+        <PriceList chapter={chapter} />
 
         <p className="mt-10 max-w-2xl text-xs leading-relaxed text-muted">
-          Tap any service to enquire on WhatsApp. Prices are in rupees and
-          exclude taxes where applicable.
+          Tap a service to add it to your list. Prices are in rupees, before tax where it applies.
         </p>
+        </div>
       </div>
 
       {/* Editorial detail, where the chapter has some. */}
       {chapter.detail?.length ? (
-        <section className="bg-paper-2">
+        <section className="bg-pink">
           <div className="gutter py-20 md:py-24">
             <div className="grid gap-x-16 gap-y-12 lg:grid-cols-2">
               {chapter.detail.map((block, i) => (
@@ -102,7 +90,7 @@ export default async function ChapterPage({ params }: Params) {
                             className="flex gap-3 text-sm leading-relaxed text-muted"
                           >
                             <span aria-hidden="true" className="text-lacquer">
-                              &#9679;
+                              &ndash;
                             </span>
                             {point}
                           </li>
@@ -117,12 +105,12 @@ export default async function ChapterPage({ params }: Params) {
         </section>
       ) : null}
 
-      {/* Book, then the other three chapters. */}
+      {/* Book, then the other chapters. */}
       <section className="gutter py-20 md:py-24">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <h2 className="t-section max-w-xl">
-              Book {chapter.name.toLowerCase()}.
+              Book {chapter.name.toLowerCase()}
             </h2>
             <p className="prose-measure mt-5">
               Message us with what you have in mind. We&rsquo;ll tell you what it
@@ -131,25 +119,17 @@ export default async function ChapterPage({ params }: Params) {
           </div>
           <Button href={whatsappLink(serviceMessage(chapter.name))} external>
             Enquire on WhatsApp
-            <Arrow />
           </Button>
         </div>
 
         <nav aria-label="Other services" className="mt-16">
-          <p className="micro mb-5 text-muted">Also here</p>
-          <ul className="grid gap-x-10 sm:grid-cols-3">
-            {others.map((other) => (
+          <p className="micro mb-5 text-muted">Other services</p>
+          <ul className="also">
+            {others.slice(0, 4).map((other) => (
               <li key={other.slug}>
-                <Link
-                  href={`/services/${other.slug}`}
-                  className="group block border-t border-line py-5"
-                >
-                  <span className="t-sub block transition-colors duration-500 group-hover:text-lacquer">
-                    {other.name}
-                  </span>
-                  <span className="mt-2 block text-sm leading-relaxed text-muted">
-                    {other.blurb}
-                  </span>
+                <Link href={`/services/${other.slug}`} className="block">
+                  <Frame img={images[chapterImage[other.slug]]} ratio="portrait" sizes="(max-width: 48rem) 50vw, 25vw" zoom />
+                  <span className="tile-name">{other.name}</span>
                 </Link>
               </li>
             ))}

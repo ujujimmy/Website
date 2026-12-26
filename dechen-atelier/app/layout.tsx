@@ -1,38 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Bodoni_Moda } from "next/font/google";
-import { brand } from "@/content/brand";
+import localFont from "next/font/local";
+import { brand, whatsappLink, bookingMessage } from "@/content/brand";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
-import { RevealRoot } from "@/components/providers/RevealRoot";
+import { Intro } from "@/components/layout/Intro";
+import { Tray } from "@/components/menu/Tray";
 import { JsonLd } from "@/components/JsonLd";
 import { salonLd } from "@/lib/seo";
 import "./globals.css";
 
-/**
- * Bodoni for display.
- *
- * A high-contrast didone is the face of fashion publishing, and it is the
- * single strongest signal the design makes about where this salon sits. It is
- * used at large sizes only — below about 20px its hairlines disappear.
- *
- * Both faces are variable, so this is two files rather than the eight a
- * weight-by-weight request would pull. The headline is the largest-contentful-
- * paint element on most pages, and every extra font file delays it.
- */
-const bodoni = Bodoni_Moda({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni",
-  display: "swap",
-});
-
-/** Archivo for everything else: a neutral grotesque that holds up at 11px
- *  under 0.2em of tracking, which is what the label voice demands of it. */
-const archivo = Archivo({
-  subsets: ["latin"],
-  variable: "--font-archivo",
-  display: "swap",
-});
+/** Marcellus for names and headings: a flared inscriptional face, close to the
+ *  lettering on the salon's own printed menu. Figtree for everything you read. */
+const display = localFont({ src: "./_f/marcellus-latin-400-normal.woff2", weight: "400", variable: "--font-marcellus", display: "swap" });
+const text = localFont({ src: "./_f/figtree-latin-wght-normal.woff2", weight: "300 900", variable: "--font-figtree", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.url),
@@ -47,7 +27,7 @@ export const metadata: Metadata = {
     "hair extensions Delhi",
     "balayage Delhi",
     "Tibetan salon Delhi",
-    "Olaplex Delhi",
+    "Korean head spa Delhi",
     "hair colour New Aruna Nagar",
   ],
   openGraph: {
@@ -67,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3eee7",
+  themeColor: "#f9cfd8",
   colorScheme: "light",
 };
 
@@ -80,15 +60,16 @@ export const viewport: Viewport = {
  * JavaScript at all gets a blank page — which is the most common way an
  * animated site fails, and the least excusable.
  */
-const MARK_SCRIPTED = `document.documentElement.classList.add("js")`;
+const MARK_SCRIPTED = `(function(){var c=document.documentElement.classList,s;c.add("js");try{s=sessionStorage.getItem("seen");sessionStorage.setItem("seen","1")}catch(e){}if(s||location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches)c.add("no-intro");setTimeout(function(){c.add("ready")},5000)})()`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN" className={`${bodoni.variable} ${archivo.variable}`}>
+    <html lang="en-IN" suppressHydrationWarning className={`${display.variable} ${text.variable}`}>
       <body className="min-h-dvh antialiased">
         <script dangerouslySetInnerHTML={{ __html: MARK_SCRIPTED }} />
+        <Intro />
 
         <a
           href="#main"
@@ -101,9 +82,21 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
 
-        <div className="grain" aria-hidden="true" />
+        <a
+          className="wa-float"
+          href={whatsappLink(bookingMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Book on WhatsApp"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M4 20l1.3-4A8 8 0 1 1 8.4 19L4 20z" strokeLinejoin="round" />
+          </svg>
+          WhatsApp
+        </a>
 
-        <RevealRoot />
+        <Tray />
+        <script src="/site.js" defer />
         <JsonLd data={salonLd()} />
       </body>
     </html>

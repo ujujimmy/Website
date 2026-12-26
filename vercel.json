@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd dechen-atelier && pnpm install --frozen-lockfile",
+  "buildCommand": "cd dechen-atelier && pnpm build",
+  "outputDirectory": "dechen-atelier/out",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

@@ -7,6 +7,7 @@ import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { whatsappLink, serviceMessage } from "@/content/brand";
+import { RealWork } from "@/components/ui/RealWork";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, founderLd } from "@/lib/seo";
 
@@ -109,6 +110,8 @@ export default function FounderPage() {
         </div>
         </div>
       </section>
+
+      <RealWork />
 
       <JsonLd data={founderLd()} />
       <JsonLd

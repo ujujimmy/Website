@@ -14,6 +14,7 @@ import { Frame } from "@/components/ui/Frame";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { whatsappLink, serviceMessage } from "@/content/brand";
+import { RealWork } from "@/components/ui/RealWork";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd } from "@/lib/seo";
 
@@ -136,6 +137,8 @@ export default async function ChapterPage({ params }: Params) {
           </ul>
         </nav>
       </section>
+
+      <RealWork />
 
       <JsonLd
         data={breadcrumbLd([

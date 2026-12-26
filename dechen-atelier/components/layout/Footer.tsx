@@ -98,7 +98,7 @@ export function Footer() {
       <div className="gutter flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
         <Wordmark size="lg" className="text-cream" />
         <p className="text-xs text-dim">
-          &copy; {year} {brand.legalName}. Model pictures are illustrative and do not show our clients or our salon.
+          &copy; {year} {brand.legalName}. Model pictures are illustrative. See our real work on Instagram, @dechensalon.
         </p>
       </div>
     </footer>

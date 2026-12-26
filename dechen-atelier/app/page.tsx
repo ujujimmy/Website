@@ -10,6 +10,7 @@ import { formatAmount, lowestAmount } from "@/lib/price";
 import { ServiceTiles } from "@/components/home/ServiceTiles";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { RealWork } from "@/components/ui/RealWork";
 import { JsonLd } from "@/components/JsonLd";
 import { reviewsLd } from "@/lib/seo";
 
@@ -146,7 +147,9 @@ export default function HomePage() {
         </ul>
       </section>
 
-      <section className="gutter band glance glance-first">
+      <RealWork />
+
+      <section className="gutter band glance">
         <Reveal>
           <h2 className="t-section">Prices at a glance</h2>
           <Button href="/menu" className="mt-8">

@@ -5,6 +5,7 @@ import { reviews, googleUrl } from "@/content/reviews";
 import { PageHead } from "@/components/layout/PageHead";
 import { Button } from "@/components/ui/Button";
 import { whatsappLink, bookingMessage } from "@/content/brand";
+import { RealWork } from "@/components/ui/RealWork";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, reviewsLd } from "@/lib/seo";
 
@@ -50,8 +51,8 @@ export default function ReviewsPage() {
         </div>
       </div>
 
-      <section className="bg-pink">
-        <div className="gutter py-20 md:py-24">
+      <section>
+        <div className="gutter pb-20 md:pb-24">
           <h2 className="t-section max-w-2xl">
             {reviews.length === 2
               ? "Been to see us?"
@@ -70,6 +71,8 @@ export default function ReviewsPage() {
           </div>
         </div>
       </section>
+
+      <RealWork />
 
       <JsonLd data={reviewsLd()} />
       <JsonLd

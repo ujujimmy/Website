@@ -39,9 +39,11 @@ export function PageHead({
       </div>
 
       {image ? (
+        <div className="page-head-stage">
         <div className="page-head-picture" style={focus ? ({ "--focus": focus } as React.CSSProperties) : undefined}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image.src} alt={image.alt} width={image.width} height={image.height} fetchPriority="high" />
+        </div>
         </div>
       ) : null}
     </header>

@@ -944,7 +944,10 @@ footer.on-ink { background: var(--color-paper-2); border-top: 1px solid var(--co
 .stylist-key summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 500; color: var(--color-lacquer); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; cursor: pointer; list-style: none; }
 .stylist-key summary::-webkit-details-marker { display: none; }
 .stylist-key dl { display: grid; gap: 1rem; margin-top: 0.5rem; padding: 1.4rem 1.5rem; background: var(--color-paper-2); animation: fade-in 0.6s var(--ease-silk) both; }
-.stylist-key dt { font-weight: 600; }
+.stylist-key dl > div { display: grid; grid-template-columns: 5.5rem 1fr; column-gap: 1.1rem; align-content: center; min-height: 5.5rem; position: relative; }
+.stylist-key dt, .stylist-key dd { grid-column: 2; }
+.stylist-key dt { font-weight: 600; align-self: end; }
+.stylist-key .face { position: absolute; left: 0; top: 0; width: 5.5rem; height: 5.5rem; object-fit: cover; }
 .stylist-key dd { margin-top: 0.15rem; line-height: 1.5; }
 @media (min-width: 48rem) { .stylist-key dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; } }
 
@@ -969,7 +972,16 @@ footer.on-ink { background: var(--color-paper-2); border-top: 1px solid var(--co
 .price-row[aria-pressed="true"] .price-tick::after { width: 0.75rem; background: var(--color-cream); transform: translate(0.08rem, 0) rotate(-50deg); }
 .price-tiered { padding-block: 1.25rem 1.4rem; }
 .price-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1rem; }
-.price-choices button { display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; min-height: 5.25rem; padding: 0.8rem 0.75rem; text-align: left; border: 1px solid var(--color-line); cursor: pointer; transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease; }
+.price-choices button { display: flex; flex-direction: column; justify-content: space-between; gap: 0.5rem; padding: 0 0 0.8rem; text-align: left; overflow: hidden; border: 1px solid var(--color-line); cursor: pointer; transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease; }
+.price-choices .face { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 0.3rem; transition: scale 1.1s var(--ease-silk); }
+.price-choices button:hover .face, .price-choices button[aria-pressed="true"] .face { scale: 1.05; }
+.price-choices button { position: relative; }
+.price-choices button > :not(.face) { padding-inline: 0.7rem; position: relative; }
+.price-choices button > span { flex: 1; }
+/* The picked one carries a tick on its picture. */
+.price-choices button::after { content: ""; position: absolute; top: 0.5rem; right: 0.5rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--color-ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffaf9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.8 3.8 7.4-8'/%3E%3C/svg%3E") center / 1.1rem no-repeat; opacity: 0; scale: 0.5; transition: opacity 0.3s ease, scale 0.5s var(--ease-silk); }
+.price-choices button[aria-pressed="true"]::after { opacity: 1; scale: 1; }
+@media (min-width: 48rem) { .price-choices .face { aspect-ratio: 4 / 3; object-position: 50% 30%; } }
 .price-choices span { font-size: 0.9rem; line-height: 1.25; }
 .price-choices strong { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .price-choices button:hover { border-color: var(--color-ink); }

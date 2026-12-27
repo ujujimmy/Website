@@ -64,6 +64,13 @@ export const images = {
   handsCut: img("pk-hands-cut", 1000, 1250, "A stylist's hands trimming the ends of straight dark hair"),
   handsColour: img("pk-hands-colour", 1000, 1250, "Gloved hands painting balayage onto long brown hair"),
 
+  /** REAL photograph of the Creative Director, supplied by the salon. Cropped,
+   *  with the room behind her replaced by a plain pink backdrop. */
+  director: img("director", 720, 900, "The Creative Director smiling, in a red blazer over a white top"),
+  directorSmall: img("director-s", 360, 360, "The Creative Director smiling, in a red blazer"),
+  handsCutSmall: img("pk-hands-cut-s", 360, 360, "A stylist's hands trimming dark hair"),
+  handsColourSmall: img("pk-hands-colour-s", 360, 360, "Gloved hands painting balayage"),
+
   /* Portraits and people */
   hero: img(
     "hero",

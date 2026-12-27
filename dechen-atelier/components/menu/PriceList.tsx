@@ -1,6 +1,22 @@
 import type { Chapter, MenuItem } from "@/content/menu";
-import { tiers } from "@/content/tiers";
+import { images, type ImageKey } from "@/content/images";
+import { tiers, type TierId } from "@/content/tiers";
 import { formatAmount } from "@/lib/price";
+
+/** What stands for each level: hands at work, and the Creative Director herself. */
+const faces: Record<TierId, ImageKey> = {
+  top: "handsCutSmall",
+  creative: "handsColourSmall",
+  director: "directorSmall",
+};
+
+function Face({ tier, alt = "" }: { tier: TierId; alt?: string }) {
+  const img = images[faces[tier]];
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className="face" src={img.src} alt={alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+  );
+}
 
 /**
  * One category of the price list.
@@ -80,6 +96,7 @@ function Item({
               data-name={`${spoken}, ${tier.name}`}
               data-amount={amounts[tier.id]}
             >
+              <Face tier={tier.id} />
               <span>{tier.name}</span>
               <strong>{formatAmount(amounts[tier.id])}</strong>
             </button>
@@ -130,7 +147,10 @@ export function StylistKey() {
       <dl>
       {tiers.map((tier) => (
         <div key={tier.id}>
-          <dt>{tier.name}</dt>
+          <dt>
+            <Face tier={tier.id} alt={images[faces[tier.id]].alt} />
+            {tier.name}
+          </dt>
           <dd>{lines[tier.id]}</dd>
         </div>
       ))}

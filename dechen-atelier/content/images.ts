@@ -80,8 +80,9 @@ export const images = {
   director: img("director", 720, 900, "The Creative Director, smiling, in a red blazer"),
   directorSmall: img("director-s", 320, 400, "The Creative Director, smiling, in a red blazer"),
 
-  /** REAL photograph of the client, sent by the salon with her review. */
+  /** REAL photographs of the clients, sent by the salon with their reviews. */
   livingTia: img("living-tia", 720, 900, "Living Tia smiling at the salon, under flowers and a neon sign"),
+  tenzinMariko: img("tenzin-mariko", 720, 900, "Tenzin Mariko at sunset in an ivory linen blouse and a coral necklace"),
 
   /* Portraits and people */
   hero: img(

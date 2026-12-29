@@ -1,7 +1,7 @@
 import { brand, primaryLocation } from "@/content/brand";
 import { founder } from "@/content/founder";
 import { chapters } from "@/content/menu";
-import { featured, reviews } from "@/content/reviews";
+import { reviews } from "@/content/reviews";
 
 /** The service catalogue, shared by both branches — they offer the same menu. */
 function offerCatalog() {
@@ -107,12 +107,11 @@ export function founderLd() {
  * kind of thing that gets structured data ignored, and it would not be true.
  */
 export function reviewsLd() {
-  const note = { quote: [featured.opening, ...featured.body].join(" "), author: featured.author, service: undefined };
-  return [note, ...reviews].map((review) => ({
+  return reviews.map((review) => ({
     "@context": "https://schema.org",
     "@type": "Review",
     itemReviewed: { "@id": `${brand.url}/#${primaryLocation.id}` },
-    reviewBody: review.quote,
+    reviewBody: [review.opening, ...review.body].join(" "),
     author: { "@type": "Person", name: review.author },
     about: review.service,
   }));

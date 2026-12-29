@@ -5,13 +5,12 @@ import { founder } from "@/content/founder";
 import { images, lookbook } from "@/content/images";
 import { Frame } from "@/components/ui/Frame";
 import { chapterBySlug } from "@/content/menu";
-import { reviews } from "@/content/reviews";
 import { formatAmount, lowestAmount } from "@/lib/price";
 import { ServiceTiles } from "@/components/home/ServiceTiles";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RealWork } from "@/components/ui/RealWork";
-import { FeaturedReview } from "@/components/ui/FeaturedReview";
+import { ReviewNotes } from "@/components/ui/ReviewNotes";
 import { JsonLd } from "@/components/JsonLd";
 import { reviewsLd } from "@/lib/seo";
 
@@ -174,18 +173,7 @@ export default function HomePage() {
         <div className="gutter band">
           <h2 className="t-section">What clients say</h2>
           <div className="mt-14">
-            <FeaturedReview />
-          </div>
-          <div className="more">
-            {reviews.map((review, i) => (
-              <Reveal as="figure" key={review.author} delay={i * 0.1}>
-                <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
-                <figcaption>
-                  <strong>{review.author}</strong>
-                  {review.service}
-                </figcaption>
-              </Reveal>
-            ))}
+            <ReviewNotes />
           </div>
         </div>
       </section>

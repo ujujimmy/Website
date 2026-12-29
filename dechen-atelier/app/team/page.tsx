@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pages } from "@/content/copy";
-import { tiers, type TierId } from "@/content/tiers";
-import { images, type ImageKey } from "@/content/images";
+import { tiers } from "@/content/tiers";
+import { artists, images } from "@/content/images";
 import { PageHead } from "@/components/layout/PageHead";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -16,13 +16,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/team" },
 };
 
-/** Hands at work for the first two; Dechen herself for the third. */
-const picture: Record<TierId, ImageKey> = {
-  top: "handsCut",
-  creative: "handsColour",
-  director: "founder",
-};
-
 export default function TeamPage() {
   return (
     <>
@@ -34,12 +27,17 @@ export default function TeamPage() {
 
       <div className="gutter pb-20">
         {tiers.map((tier) => {
-          const img = images[picture[tier.id]];
+          const keys = artists[tier.id];
           return (
             <article key={tier.id} className="tier">
-              <Reveal variant="wipe" className="tier-picture">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+              <Reveal variant="wipe" className={keys.length > 1 ? "tier-picture tier-group" : "tier-picture"}>
+                {keys.map((key) => {
+                  const img = images[key];
+                  return (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img key={key} src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                  );
+                })}
               </Reveal>
               <Reveal>
                 <h2>{tier.name}</h2>

@@ -64,12 +64,21 @@ export const images = {
   handsCut: img("pk-hands-cut", 1000, 1250, "A stylist's hands trimming the ends of straight dark hair"),
   handsColour: img("pk-hands-colour", 1000, 1250, "Gloved hands painting balayage onto long brown hair"),
 
-  /** REAL photograph of the Creative Director, supplied by the salon. Cropped,
-   *  with the room behind her replaced by a plain pink backdrop. */
-  director: img("director", 720, 900, "The Creative Director smiling, in a red blazer over a white top"),
-  directorSmall: img("director-s", 360, 360, "The Creative Director smiling, in a red blazer"),
-  handsCutSmall: img("pk-hands-cut-s", 360, 360, "A stylist's hands trimming dark hair"),
-  handsColourSmall: img("pk-hands-colour-s", 360, 360, "Gloved hands painting balayage"),
+  /* REAL photographs of the people customers choose between, supplied by the
+   * salon. Same crop, with the room replaced by one pink backdrop. The "Small"
+   * set is a closer crop for the price list. */
+  topOne: img("top-1", 720, 900, "A Top Artist with short dark hair and an earring"),
+  topOneSmall: img("top-1-s", 320, 400, "A Top Artist with short dark hair and an earring"),
+  topTwo: img("top-2", 720, 900, "A Top Artist with swept-back, highlighted hair"),
+  topTwoSmall: img("top-2-s", 320, 400, "A Top Artist with swept-back, highlighted hair"),
+  topThree: img("top-3", 720, 900, "A Top Artist with a goatee and textured dark hair"),
+  topThreeSmall: img("top-3-s", 320, 400, "A Top Artist with a goatee and textured dark hair"),
+  artistOne: img("artist-1", 720, 900, "A Creative Artist with textured black hair"),
+  artistOneSmall: img("artist-1-s", 320, 400, "A Creative Artist with textured black hair"),
+  artistTwo: img("artist-2", 720, 900, "A Creative Artist with a short beard and red-brown highlights"),
+  artistTwoSmall: img("artist-2-s", 320, 400, "A Creative Artist with a short beard and red-brown highlights"),
+  director: img("director", 720, 900, "The Creative Director, smiling, in a red blazer"),
+  directorSmall: img("director-s", 320, 400, "The Creative Director, smiling, in a red blazer"),
 
   /* Portraits and people */
   hero: img(
@@ -249,3 +258,10 @@ export const chapterDetail: Record<Chapter["slug"], ImageKey> = {
   "skin-and-nails": "nails",
   makeup: "makeupTable",
 };
+
+/** Who stands behind each stylist level. */
+export const artists = {
+  top: ["topOne", "topTwo", "topThree"],
+  creative: ["artistOne", "artistTwo"],
+  director: ["director"],
+} as const satisfies Record<string, readonly ImageKey[]>;

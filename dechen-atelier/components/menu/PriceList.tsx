@@ -1,20 +1,22 @@
 import type { Chapter, MenuItem } from "@/content/menu";
-import { images, type ImageKey } from "@/content/images";
+import { artists, images, type ImageKey } from "@/content/images";
 import { tiers, type TierId } from "@/content/tiers";
 import { formatAmount } from "@/lib/price";
 
-/** What stands for each level: hands at work, and the Creative Director herself. */
-const faces: Record<TierId, ImageKey> = {
-  top: "handsCutSmall",
-  creative: "handsColourSmall",
-  director: "directorSmall",
-};
+const people = { top: "3 artists", creative: "2 artists", director: "Dechen herself" };
 
-function Face({ tier, alt = "" }: { tier: TierId; alt?: string }) {
-  const img = images[faces[tier]];
+/** The people you would be choosing, side by side. */
+function Faces({ tier, large = false }: { tier: TierId; large?: boolean }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img className="face" src={img.src} alt={alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+    <span className={large ? "faces faces-large" : "faces"}>
+      {artists[tier].map((key) => {
+        const img = images[large ? key : (`${key}Small` as ImageKey)];
+        return (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={key} src={img.src} alt={large ? img.alt : ""} width={img.width} height={img.height} loading="lazy" decoding="async" />
+        );
+      })}
+    </span>
   );
 }
 
@@ -96,9 +98,12 @@ function Item({
               data-name={`${spoken}, ${tier.name}`}
               data-amount={amounts[tier.id]}
             >
-              <Face tier={tier.id} />
-              <span>{tier.name}</span>
-              <strong>{formatAmount(amounts[tier.id])}</strong>
+              <span className="choice-text">
+                <span>{tier.name}</span>
+                <small>{people[tier.id]}</small>
+                <strong>{formatAmount(amounts[tier.id])}</strong>
+              </span>
+              <Faces tier={tier.id} />
             </button>
           ))}
         </div>
@@ -143,15 +148,15 @@ export function StylistKey() {
   };
   return (
     <details className="stylist-key">
-      <summary>Which stylist should I choose?</summary>
+      <summary>Meet the artists</summary>
       <dl>
       {tiers.map((tier) => (
         <div key={tier.id}>
-          <dt>
-            <Face tier={tier.id} alt={images[faces[tier.id]].alt} />
-            {tier.name}
-          </dt>
+          <dt>{tier.name}</dt>
           <dd>{lines[tier.id]}</dd>
+          <dd>
+            <Faces tier={tier.id} large />
+          </dd>
         </div>
       ))}
       </dl>

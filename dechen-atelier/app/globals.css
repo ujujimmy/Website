@@ -813,12 +813,39 @@ footer.on-ink { background: var(--color-paper-2); border-top: 1px solid var(--co
 @media (min-width: 64rem) { .glance { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6rem; } }
 
 .reviews { background: var(--color-paper-2); }
-.reviews .band > div { display: grid; gap: 3.5rem; margin-top: 3rem; }
+.reviews .more { display: grid; gap: 3.5rem; margin-top: 3rem; }
 .reviews blockquote { font-size: 1.1rem; line-height: 1.7; max-width: 36rem; }
-.reviews figure:first-child blockquote { font-family: var(--font-display); font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.3; }
 .reviews figcaption { margin-top: 1.5rem; color: var(--color-muted); }
 .reviews figcaption strong { display: block; font-weight: 500; color: var(--color-ink); }
-@media (min-width: 64rem) { .reviews .band > div { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 6rem; } }
+@media (min-width: 64rem) { .reviews .more { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 6rem; } }
+
+/* A review with the client's own photo, taped to the page like a print. */
+.note { position: relative; display: grid; gap: 1.5rem; }
+.note-photo { position: relative; width: min(18rem, 78%); margin-inline: auto; z-index: 1; }
+.note-photo > div { position: relative; padding: 0.8rem 0.8rem 0; background: #fff; rotate: -3.5deg; box-shadow: 0 1.4rem 2.6rem -1.2rem rgb(120 50 70 / 0.35); transition: rotate 0.9s var(--ease-silk); }
+.note-photo > div:hover { rotate: 0deg; }
+.note-photo > div::before { content: ""; position: absolute; top: -0.85rem; left: 50%; width: 6.2rem; height: 1.7rem; margin-left: -3.1rem; rotate: 2deg; background: repeating-linear-gradient(90deg, rgb(243 186 199 / 0.92) 0 0.5rem, rgb(249 214 221 / 0.92) 0.5rem 1rem); }
+.note-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.note .note-name { margin: 0; padding: 0.7rem 0 0.85rem; text-align: center; font-family: var(--font-display); font-size: 1.35rem; color: var(--color-ink); }
+.note-text { position: relative; margin-top: -4.5rem; padding: 6rem 1.5rem 2.5rem; background: var(--color-pink); }
+.reviews .note blockquote, .note blockquote { max-width: 40rem; font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.7; }
+.note blockquote p + p { margin-top: 1rem; }
+.note .note-opening { font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.22; text-wrap: balance; }
+.sticker { position: absolute; width: 4.5rem; overflow: visible; animation: doodle-sway 4.2s ease-in-out infinite alternate; }
+.sticker g { fill: none; stroke: var(--color-ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sticker .c-rose { fill: #f090a8; }
+.sticker .c-cream { fill: #fff8f1; }
+.sticker .c-gold { fill: #e3bd6f; }
+.sticker-bow { right: -1.6rem; bottom: 2.6rem; }
+.sticker-flower { right: 1rem; bottom: -1.6rem; }
+@media (min-width: 64rem) {
+  .note { grid-template-columns: 22rem minmax(0, 1fr); gap: 0; align-items: center; }
+  .note-photo { width: 21rem; margin: 0; }
+  .note-text { margin: 0 0 0 -5rem; padding: 4.5rem 4.5rem 4.5rem 9.5rem; }
+  .sticker { width: 6rem; }
+  .sticker-bow { right: -1.2rem; bottom: 3rem; }
+  .sticker-flower { right: 2rem; bottom: -2rem; }
+}
 
 .visit { display: grid; gap: 3rem; }
 .visit-hours { margin-top: 1.75rem; font-size: 1.25rem; }

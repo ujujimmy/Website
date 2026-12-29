@@ -1,7 +1,7 @@
 import { brand, primaryLocation } from "@/content/brand";
 import { founder } from "@/content/founder";
 import { chapters } from "@/content/menu";
-import { reviews } from "@/content/reviews";
+import { featured, reviews } from "@/content/reviews";
 
 /** The service catalogue, shared by both branches — they offer the same menu. */
 function offerCatalog() {
@@ -102,12 +102,13 @@ export function founderLd() {
 
 /**
  * Reviews are emitted as standalone `Review` nodes attached to the salon rather
- * than as an `aggregateRating`. We have two named reviews and no verified
+ * than as an `aggregateRating`. We have a few named reviews and no verified
  * average — inventing a rating figure to win a stars snippet is exactly the
  * kind of thing that gets structured data ignored, and it would not be true.
  */
 export function reviewsLd() {
-  return reviews.map((review) => ({
+  const note = { quote: [featured.opening, ...featured.body].join(" "), author: featured.author, service: undefined };
+  return [note, ...reviews].map((review) => ({
     "@context": "https://schema.org",
     "@type": "Review",
     itemReviewed: { "@id": `${brand.url}/#${primaryLocation.id}` },

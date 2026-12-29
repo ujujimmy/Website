@@ -11,6 +11,7 @@ import { ServiceTiles } from "@/components/home/ServiceTiles";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { RealWork } from "@/components/ui/RealWork";
+import { FeaturedReview } from "@/components/ui/FeaturedReview";
 import { JsonLd } from "@/components/JsonLd";
 import { reviewsLd } from "@/lib/seo";
 
@@ -172,8 +173,11 @@ export default function HomePage() {
       <section className="reviews">
         <div className="gutter band">
           <h2 className="t-section">What clients say</h2>
-          <div>
-            {[...reviews].reverse().map((review, i) => (
+          <div className="mt-14">
+            <FeaturedReview />
+          </div>
+          <div className="more">
+            {reviews.map((review, i) => (
               <Reveal as="figure" key={review.author} delay={i * 0.1}>
                 <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
                 <figcaption>

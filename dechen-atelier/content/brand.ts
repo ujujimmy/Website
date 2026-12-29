@@ -88,10 +88,10 @@ export const brand = {
 
   /** `days` uses schema.org shorthand for the JSON-LD opening-hours spec. */
   hours: {
-    display: "Every day, 9:00 am – 10:00 pm",
+    display: "Every day, 10:30 am – 9:30 pm",
     note: "Walk-ins welcome. Colour and extensions are best booked ahead.",
     schema: [
-      { days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], opens: "09:00", closes: "22:00" },
+      { days: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], opens: "10:30", closes: "21:30" },
     ],
   },
 

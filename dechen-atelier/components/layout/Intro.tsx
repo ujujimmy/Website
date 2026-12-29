@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 /** Salon things, drawn in one green line over a loose patch of flat colour,
  *  like a two-colour print that landed slightly off. `fill` sits underneath. */
-const drawings: { name: string; fill: ReactNode; line: ReactNode }[] = [
+export const drawings: { name: string; fill: ReactNode; line: ReactNode }[] = [
   {
     name: "dryer",
     fill: <path className="c-rose" d="M42 20a22 22 0 1 0 2 44l3 29h14l-4-32 38-4V25L58 26a22 22 0 0 0-16-6z" />,

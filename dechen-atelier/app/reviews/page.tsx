@@ -6,6 +6,7 @@ import { PageHead } from "@/components/layout/PageHead";
 import { Button } from "@/components/ui/Button";
 import { whatsappLink, bookingMessage } from "@/content/brand";
 import { RealWork } from "@/components/ui/RealWork";
+import { FeaturedReview } from "@/components/ui/FeaturedReview";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbLd, reviewsLd } from "@/lib/seo";
 
@@ -36,6 +37,9 @@ export default function ReviewsPage() {
       />
 
       <div className="gutter pb-24">
+        <div className="mb-16 lg:mb-24">
+          <FeaturedReview />
+        </div>
         <div className="quotes">
           {reviews.map((review) => (
             <figure key={review.author}>

@@ -1,35 +1,32 @@
 /**
  * Pricing.
  *
- * Four tiers, priced by market rather than by exchange rate — the USD and INR
- * figures are set independently on purpose. Do not compute one from the other.
+ * Two monthly plans, sold in USD only. INR stays optional in the types so a
+ * second market can be added later as its own price, never as a conversion.
  *
- * USD is positioned for a US/Canada/UK local business. INR sits well below the
- * straight conversion because that is what the Indian market pays, not because
- * the work is any smaller.
- *
- * TODO(pricing): confirm the INR column. The USD figures were chosen by the
- * owner; the rupee ones are a proposal at roughly 60–65% of the converted
- * price, which is a normal gap for this market. Adjust to taste.
+ * The policy pages read plan names and prices from here, so a change in this
+ * file reaches the terms as well.
  */
 
 export type Currency = "USD" | "INR";
 
+export type Price = { USD: number; INR?: number };
+
 export type Tier = {
-  id: "reviews" | "website" | "seo" | "complete";
+  id: "starter" | "growth";
   name: string;
   /** Who it's for, one line. */
   audience: string;
-  /** Monthly price by currency. */
-  price: Record<Currency, number>;
-  /** One-time setup fee, if any. Null for all tiers today. */
-  setup: Record<Currency, number> | null;
+  /** Monthly price. USD is required; INR is optional and unused today. */
+  price: Price;
+  /** One-time setup fee, if any. Null for both plans today. */
+  setup: Price | null;
   /** Shown under the price. */
   cadence: string;
   /**
    * When set, the card leads with "Everything in X, plus:" and lists only the
-   * additions — the same structure that makes a four-tier ladder readable
-   * instead of four near-identical feature lists.
+   * additions, so the difference between the two plans is the only thing
+   * there is to read.
    */
   buildsOn?: string;
   features: string[];
@@ -52,92 +49,51 @@ export type Tier = {
   razorpayPlanId?: Partial<Record<Currency, string>>;
 };
 
-export const currencySymbol: Record<Currency, string> = {
-  USD: "$",
-  INR: "₹",
-};
-
 export const tiers: Tier[] = [
   {
-    id: "reviews",
-    name: "Review Automation",
+    id: "starter",
+    name: "Starter",
     audience:
-      "Your rating is holding you back and nobody is asking your happy customers to say so.",
-    price: { USD: 149, INR: 7999 },
+      "Your website already does its job. You want more customers from Google.",
+    price: { USD: 397 },
     setup: null,
     cadence: "per month",
     features: [
-      "Google Business Profile optimisation",
-      "Automatic review requests by SMS and email",
-      "Review responses within 24 hours",
-      "Negative review alerts",
-      "Win-back campaign to past customers",
-      "In-store QR code and tap-to-review cards",
+      "Google Business Profile management",
+      "Review requests to every customer",
+      "Replies to your reviews",
+      "Business listings (citations) built and cleaned up",
+      "Automated posts on Google, Facebook, Instagram, LinkedIn, YouTube Shorts and TikTok",
+      "Monthly report",
     ],
-    excludes: ["Website build", "Ongoing SEO"],
-    cta: { label: "Get more reviews", href: "/audit?need=reviews" },
-    // razorpayPlanId: { INR: "plan_XXXXXXXXXXXX", USD: "plan_XXXXXXXXXXXX" },
+    excludes: ["Website"],
+    cta: { label: "Start with Starter", href: "/audit?need=seo" },
+    // razorpayPlanId: { USD: "plan_XXXXXXXXXXXX" },
   },
   {
-    id: "website",
-    name: "Website Package",
+    id: "growth",
+    name: "Growth",
     audience:
-      "You need a site that loads fast and turns the visit into a phone call.",
-    price: { USD: 297, INR: 14999 },
+      "You want more customers from Google and a new website to send them to.",
+    price: { USD: 597 },
     setup: null,
     cadence: "per month",
-    features: [
-      "Custom website, designed and built",
-      "Mobile-first, sub-2-second target",
-      "Built on an SEO-ready foundation",
-      "Structured to capture leads, not just inform",
-      "Hosting included",
-      "Unlimited content updates and maintenance",
-    ],
-    excludes: ["Review generation", "Ongoing SEO content"],
-    cta: { label: "Build my website", href: "/audit?need=website" },
-    // razorpayPlanId: { INR: "plan_XXXXXXXXXXXX", USD: "plan_XXXXXXXXXXXX" },
-  },
-  {
-    id: "seo",
-    name: "Local SEO Growth",
-    audience:
-      "Reviews are handled — now you want to be the business people find first.",
-    price: { USD: 397, INR: 19999 },
-    setup: null,
-    cadence: "per month",
-    buildsOn: "Review Automation",
-    features: [
-      "Deep Google Business Profile optimisation",
-      "Citation building and cleanup",
-      "Local SEO for your service area",
-      "Monthly on-page improvements",
-      "Rank and competitor reporting",
-    ],
-    cta: { label: "Grow my business", href: "/audit?need=seo" },
-    // razorpayPlanId: { INR: "plan_XXXXXXXXXXXX", USD: "plan_XXXXXXXXXXXX" },
-  },
-  {
-    id: "complete",
-    name: "Complete Growth System",
-    audience:
-      "You would rather hand the whole thing over and get one report a month.",
-    price: { USD: 497, INR: 24999 },
-    setup: null,
-    cadence: "per month",
-    buildsOn: "Local SEO Growth",
-    features: [
-      "Custom website, built and hosted",
-      "Mobile-first and SEO-ready",
-      "Unlimited updates and maintenance",
-      "Everything above, managed for you",
-      "Monthly strategy call",
-    ],
+    buildsOn: "Starter",
+    features: ["Custom website, designed and built", "Hosting included"],
     featured: true,
-    cta: { label: "Get everything", href: "/audit?need=everything" },
-    // razorpayPlanId: { INR: "plan_XXXXXXXXXXXX", USD: "plan_XXXXXXXXXXXX" },
+    cta: { label: "Start with Growth", href: "/audit?need=everything" },
+    // razorpayPlanId: { USD: "plan_XXXXXXXXXXXX" },
   },
 ];
+
+/**
+ * The guarantee, worded once. The pricing page, the terms and the refund
+ * policy all print this string, so they can never promise different things.
+ */
+export const guarantee = {
+  title: "90-Day Customer Action Guarantee",
+  body: "If your combined Google profile calls, direction requests and website clicks don't rise by at least 20% and at least 10 actions in 90 days, we work free for up to two months.",
+};
 
 /** Shown beneath the pricing table — removes the usual objections. */
 export const pricingAssurances = [
@@ -156,5 +112,10 @@ export const pricingAssurances = [
   {
     title: "Real reviews only",
     body: "We never buy, fake or incentivise reviews. That gets profiles suspended, and it's not a risk worth taking with your business.",
+  },
+  guarantee,
+  {
+    title: "One shop per ZIP code",
+    body: "We take on only one general auto repair shop in each ZIP code.",
   },
 ];

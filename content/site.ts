@@ -50,6 +50,15 @@ export const footerNav = [
         : []),
     ],
   },
+  {
+    title: "Policies",
+    links: [
+      { label: "Terms", href: "/terms" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Refunds", href: "/refund-policy" },
+      { label: "Shipping", href: "/shipping-policy" },
+    ],
+  },
 ];
 
 /**

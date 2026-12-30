@@ -11,8 +11,8 @@ import { createSubscription } from "@/lib/payments/razorpay";
  */
 
 const schema = z.object({
-  tierId: z.enum(["reviews", "website", "seo", "complete"]),
-  currency: z.enum(["USD", "INR"]),
+  tierId: z.enum(["starter", "growth"]),
+  currency: z.enum(["USD"]),
   name: z.string().min(2).max(80),
   email: z.email().max(160),
 });

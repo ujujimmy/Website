@@ -2,52 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { tiers, pricingAssurances } from "@/content/pricing";
-import { useCurrency, formatPrice } from "@/lib/currency";
+import { formatPrice } from "@/lib/currency";
 import { SubscribeButton } from "@/components/pricing/SubscribeButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
-
-function CurrencySwitcher({
-  currency,
-  onChange,
-}: {
-  currency: "USD" | "INR";
-  onChange: (c: "USD" | "INR") => void;
-}) {
-  return (
-    <div
-      className="glass inline-flex rounded-full p-1"
-      role="group"
-      aria-label="Currency"
-    >
-      {(["USD", "INR"] as const).map((c) => (
-        <button
-          key={c}
-          type="button"
-          onClick={() => onChange(c)}
-          aria-pressed={currency === c}
-          className={cn(
-            // min-h-11 / min-w-11: this was a 28px-tall control, well under
-            // the 44px tap-target floor, and it switches the page's prices.
-            "min-h-11 min-w-11 rounded-full px-5 text-sm font-medium transition-all",
-            currency === c
-              ? "bg-linear-to-r from-brand to-brand-2 text-ink"
-              : "text-muted hover:text-fg",
-          )}
-        >
-          {c}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /**
  * Dot indicators for the mobile carousel.
  *
  * Buttons rather than dots-as-decoration: on a narrow screen the swipe is
  * discoverable but the count isn't, and tapping is a legitimate way to move
- * between four tiers. Each is 44x44 with the visible dot drawn inside.
+ * between plans. Each is 44x44 with the visible dot drawn inside.
  */
 function CarouselDots({
   count,
@@ -82,7 +47,6 @@ function CarouselDots({
 }
 
 export function PricingTable({ compact = false }: { compact?: boolean }) {
-  const { currency, setCurrency } = useCurrency();
   const trackRef = useRef<HTMLDivElement>(null);
   const featuredIndex = Math.max(
     0,
@@ -107,9 +71,7 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
   }, []);
 
   /*
-   * Open on the featured tier rather than the cheapest. Four stacked cards
-   * meant "Complete Growth System" — the one the pricing is built around —
-   * sat four screens below where pricing began. Jumping without animation on
+   * Open on the featured tier rather than the cheapest. Jumping without animation on
    * mount keeps this off the CLS budget: horizontal scroll isn't layout
    * shift, but a smooth scroll would be visible work during load.
    */
@@ -122,7 +84,7 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
    * Track which card is centred, for the dots.
    *
    * This ran on every scroll frame and read `offsetLeft` / `offsetWidth` /
-   * `clientWidth` off all four cards to find the nearest one. Reading those
+   * `clientWidth` off every card to find the nearest one. Reading those
    * forces the browser to flush layout synchronously — during a swipe, on
    * the one interaction that has to stay at 60fps. That is textbook scroll
    * jank and it was self-inflicted.
@@ -159,16 +121,10 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
 
   return (
     <div>
-      <div className="flex justify-center">
-        <CurrencySwitcher currency={currency} onChange={setCurrency} />
-      </div>
-
       {/*
-        A swipe carousel below `sm`, the original grid from `sm` up. Four
-        full-width cards stacked vertically made the pricing section nearly
-        four screens tall on a phone, and the comparison the layout exists to
-        support — this tier against that one — was impossible without
-        scrolling back and forth.
+        A swipe carousel below `sm`, two centred columns from `sm` up. Stacked
+        cards would make comparing one plan against the other impossible on a
+        phone without scrolling back and forth.
 
         `-mx-*` + matching padding lets cards bleed to the screen edge so the
         next one peeks in, which is what tells a thumb there's more.
@@ -183,15 +139,15 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
           // Matches container-page's 1.25rem inline padding below 768px.
           "-mx-5 px-5",
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-          "sm:mx-0 sm:mt-12 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6",
-          "sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0 xl:grid-cols-4",
+          "sm:mx-auto sm:mt-12 sm:grid sm:max-w-4xl sm:snap-none sm:grid-cols-2 sm:gap-6",
+          "sm:overflow-visible sm:px-0 sm:pb-0 sm:pt-0",
         )}
       >
         {/*
           No Reveal wrapper on these.
 
           Each card was a motion component with a whileInView entrance. Inside
-          a horizontal scroller that means every swipe drags four cards
+          a horizontal scroller that means every swipe drags the cards
           through a 0.7s opacity-and-transform animation as they cross the
           edge — animating the thing the visitor is actively dragging, on the
           slowest device class, while they're trying to compare prices. It
@@ -224,46 +180,26 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
               </p>
 
               {/*
-                The price renders visibly from the server in USD and is never
-                opacity-gated on a client-only "ready" flag. It was, and the
-                result was a pricing table with no prices at all for anyone
-                without JS — on a page whose entire pitch is publishing plain
-                numbers. An Indian visitor briefly seeing USD before it swaps
-                to INR is a far cheaper failure than everyone seeing nothing.
-
-                data-price-* lets the static preview build swap currency
-                without React; harmless in the app itself.
+                The price is in the server HTML and never gated on client
+                code, so it shows for visitors without JS too.
               */}
               <div className="mt-6 flex items-end gap-2">
-                <span
-                  className="text-4xl font-semibold tabular-nums"
-                  data-price-usd={formatPrice(tier.price.USD, "USD")}
-                  data-price-inr={formatPrice(tier.price.INR, "INR")}
-                >
-                  {formatPrice(tier.price[currency], currency)}
+                <span className="text-4xl font-semibold tabular-nums">
+                  {formatPrice(tier.price.USD)}
                 </span>
                 <span className="mb-1.5 text-sm text-faint">{tier.cadence}</span>
               </div>
               <p className="mt-2 min-h-[1.25rem] text-xs text-faint">
                 {tier.setup ? (
-                  <>
-                    +{" "}
-                    <span
-                      data-price-usd={formatPrice(tier.setup.USD, "USD")}
-                      data-price-inr={formatPrice(tier.setup.INR, "INR")}
-                    >
-                      {formatPrice(tier.setup[currency], currency)}
-                    </span>{" "}
-                    one-time setup
-                  </>
+                  <>+ {formatPrice(tier.setup.USD)} one-time setup</>
                 ) : (
                   "No setup fee"
                 )}
               </p>
 
               {/* Renders the enquiry CTA until a Razorpay plan is configured
-                  for this tier and currency. */}
-              <SubscribeButton tier={tier} currency={currency} />
+                  for this tier. */}
+              <SubscribeButton tier={tier} currency="USD" />
 
               {tier.buildsOn && (
                 <p className="mt-8 border-t border-line pt-7 text-base text-muted">
@@ -311,14 +247,8 @@ export function PricingTable({ compact = false }: { compact?: boolean }) {
         onSelect={(i) => scrollTo(i, true)}
       />
 
-      {currency === "INR" && (
-        <p className="mt-6 text-center text-xs text-faint">
-          Indian pricing shown. Rates are set per market, not converted.
-        </p>
-      )}
-
       {!compact && (
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pricingAssurances.map((item, i) => (
             <Reveal key={item.title} delay={i * 0.06}>
               <div className="glass h-full rounded-2xl p-6">

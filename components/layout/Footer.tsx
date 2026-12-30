@@ -49,7 +49,7 @@ export function Footer() {
             </Button>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {footerNav.map((group) => (
               <div key={group.title}>
                 <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-faint">

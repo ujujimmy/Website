@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -405,7 +406,14 @@ export function AuditForm({ defaultNeed }: { defaultNeed?: string }) {
 
       <p className="mt-5 text-xs leading-relaxed text-faint">
         We&apos;ll only use this to send your audit and follow up once. No
-        newsletter, no list, no sharing it with anyone.
+        newsletter, no list, no sharing it with anyone. Read our{" "}
+        <Link
+          href="/privacy"
+          className="text-brand-2 underline underline-offset-4"
+        >
+          Privacy Policy
+        </Link>
+        .
       </p>
     </form>
   );

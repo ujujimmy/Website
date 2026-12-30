@@ -38,6 +38,10 @@ const ROUTES = [
   "/audit",
   "/audit/sample",
   "/thank-you",
+  "/terms",
+  "/privacy",
+  "/refund-policy",
+  "/shipping-policy",
 ];
 
 const html = await fetch(BASE).then((r) => r.text());
@@ -425,26 +429,6 @@ ${footer}
   document.addEventListener("click", function (e) {
     var a = e.target.closest('[data-inert="1"]');
     if (a) e.preventDefault();
-  });
-
-  /* ------------------------------------------------------ currency toggle */
-  document.querySelectorAll('[role="group"][aria-label="Currency"]').forEach(function (group) {
-    group.querySelectorAll("button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var cur = btn.textContent.trim();
-        group.querySelectorAll("button").forEach(function (b) {
-          var active = b === btn;
-          b.setAttribute("aria-pressed", String(active));
-          b.className = active
-            ? "rounded-full px-4 py-1.5 text-xs font-medium transition-all bg-linear-to-r from-brand to-brand-2 text-ink"
-            : "rounded-full px-4 py-1.5 text-xs font-medium transition-all text-muted hover:text-fg";
-        });
-        var scope = group.closest("[data-route]") || document;
-        scope.querySelectorAll("[data-price-usd]").forEach(function (el) {
-          el.textContent = el.getAttribute(cur === "INR" ? "data-price-inr" : "data-price-usd");
-        });
-      });
-    });
   });
 
   /* ----------------------------------------------------------- audit form */

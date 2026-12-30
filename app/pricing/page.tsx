@@ -9,7 +9,7 @@ import { breadcrumbLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Transparent monthly pricing for Google review management, web design and SEO. Three packages in USD, no long-term contracts.",
+    "Two monthly plans for local businesses: Starter at $397 and Growth at $597 with a website. No setup fee, month to month.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -38,7 +38,7 @@ export default function PricingPage() {
       <FaqSection />
       <ClosingCta
         title="Not sure which one fits?"
-        sub="Get the free audit first. It tells you which of the three things is actually costing you the most — and sometimes the answer is only one of them."
+        sub="Get the free audit first. It shows what's holding you back and whether you need a new website."
       />
 
       <JsonLd

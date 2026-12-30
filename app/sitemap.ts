@@ -20,6 +20,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/audit", priority: 0.9, changeFrequency: "monthly" },
     { path: "/audit/sample", priority: 0.7, changeFrequency: "monthly" },
     { path: "/locations", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/refund-policy", priority: 0.3, changeFrequency: "yearly" },
+    { path: "/shipping-policy", priority: 0.3, changeFrequency: "yearly" },
   ];
 
   return [

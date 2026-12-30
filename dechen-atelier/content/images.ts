@@ -42,7 +42,10 @@ export const images = {
   newAsh: img("new-ash", 1000, 1250, "Ash milk tea hair in soft layered waves with a curtain fringe"),
   newGloss: img("new-gloss", 1000, 1250, "Even chocolate-brown global color in a soft blowout"),
   newCut: img("new-cut", 1000, 1250, "A shoulder-length layered cut with a wispy fringe"),
-  newMen: img("new-men", 1000, 1250, "A men's textured cut in ash silver"),
+  /* From the salon's own printed menu, chosen by Dechen. Backdrop changed to pink. */
+  modelAsh: img("model-ash", 1000, 1250, "A man with a textured ash-silver cut and a neck tattoo"),
+  modelShag: img("model-shag", 1000, 1250, "A woman with a soft, layered dark cut and a curtain fringe"),
+  modelBow: img("model-bow", 1000, 1250, "A woman with glossy dark waves, a gold satin bow and soft glam make-up"),
   newWefts: img("new-wefts", 1000, 1250, "Five bundles of extension hair, from espresso to cool blonde, tied with ivory ribbon"),
   newStraight: img("new-straight", 1000, 1250, "Long, poker-straight dark hair with a high-gloss finish"),
   newHeadspa: img("new-headspa", 1000, 1250, "A Korean head spa, with fine streams of water falling over the hairline"),
@@ -228,27 +231,29 @@ export type ImageKey = keyof typeof images;
 
 /** The lookbook grid on /gallery and the scrolling strip on the homepage. */
 export const lookbook: ImageKey[] = [
+  "modelBow",
+  "modelAsh",
+  "modelShag",
   "newAsh",
-  "newCut",
   "newStraight",
-  "newMen",
   "newGloss",
-  "newBridal",
   "newWefts",
+  "newCut",
+  "newBridal",
   "newSkin",
   "handsColour",
 ];
 
 /** The picture that stands for each service chapter, everywhere it appears. */
 export const chapterImage: Record<Chapter["slug"], ImageKey> = {
-  "cuts-and-styling": "newCut",
-  "mens-hair": "newMen",
+  "cuts-and-styling": "modelShag",
+  "mens-hair": "modelAsh",
   "hair-color": "newAsh",
   "hair-extensions": "newWefts",
   treatments: "newStraight",
   "spa-and-massage": "newHeadspa",
   "skin-and-nails": "newSkin",
-  makeup: "newBridal",
+  makeup: "modelBow",
 };
 
 /** The wide picture that opens each service page. */

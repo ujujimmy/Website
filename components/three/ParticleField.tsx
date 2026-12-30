@@ -171,8 +171,11 @@ export function ParticleField({ tier }: { tier: GraphicsTier }) {
     mat.uniforms.uColorTo.value.setRGB(...beatColors[from + 1]);
 
     // Fade the whole field in on first paint rather than popping it on.
+    // Narrow screens stack the copy on top of the shape, so it stays dim
+    // enough to read through.
+    const wide = viewport.aspect > 1.05;
     mat.uniforms.uOpacity.value = Math.min(
-      1,
+      wide ? 1 : 0.45,
       mat.uniforms.uOpacity.value + dt * 1.2,
     );
 
@@ -184,7 +187,6 @@ export function ParticleField({ tier }: { tier: GraphicsTier }) {
 
     // Slide the shape to the side opposite this beat's copy. Only on wide
     // viewports — the layout stacks below that and centred reads better.
-    const wide = viewport.aspect > 1.05;
     const targetX = wide
       ? beatOffsetX[from] + (beatOffsetX[from + 1] - beatOffsetX[from]) * mix
       : 0;

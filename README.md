@@ -9,8 +9,8 @@ opposite directions — heavy 3D usually means a slow, badly-indexed site, which
 fatal when SEO is one of the things you sell. So the whole build treats **a fast,
 crawlable site with a cinematic 3D layer** as the requirement, not "a 3D site".
 
-Current scores (Lighthouse, throttled mobile — 4× CPU, slow 4G).
-The homepage carries the first-visit intro, which costs it ~3 points:
+Scores from August 2026 (Lighthouse, throttled mobile — 4× CPU, slow 4G).
+Re-measure: the intro has since been removed and the hero film added.
 
 | Page | Performance | Accessibility | SEO | CLS |
 |---|---|---|---|---|

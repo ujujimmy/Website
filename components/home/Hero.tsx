@@ -2,6 +2,8 @@ import { brand } from "@/content/brand";
 import { homeCopy } from "@/content/site";
 import { Button } from "@/components/ui/Button";
 import { Stars } from "@/components/ui/Stars";
+import { headlineResult } from "@/content/proof";
+import { HeroFilm } from "./HeroFilm";
 import { RevealPhrase, RevealWords } from "@/components/ui/Reveal";
 
 /**
@@ -25,14 +27,15 @@ export function Hero() {
     <section
       data-beat={0}
       /*
-       * Mobile gets a fixed 44rem (704px) rather than min-h-screen. A
+       * Mobile gets a fixed 46rem (736px) rather than min-h-screen. A
        * full-viewport hero cost a whole screen before the visitor learned
        * anything, and on a 390x844 phone the buttons sat right at the fold.
        * Desktop keeps the full-height cinematic opening.
        */
-      className="relative flex min-h-[44rem] items-center justify-center py-20 text-center sm:min-h-screen sm:py-32"
+      className="relative flex min-h-[46rem] items-start justify-center overflow-x-clip pt-28 text-center sm:min-h-[max(100svh,56rem)] sm:pt-36"
     >
-      <div className="container-page flex flex-col items-center">
+      <HeroFilm />
+      <div className="container-page relative flex flex-col items-center">
         <p
           className={`glass inline-flex ${ENTER} items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-medium tracking-wide text-muted`}
           style={{ animationDelay: "0.02s" }}
@@ -94,25 +97,21 @@ export function Hero() {
         >
           {hero.note}
         </p>
+
+        {/* The strongest checkable fact on the site, on the first screen. */}
+        <a
+          href="#proof"
+          className={`mt-1 inline-flex min-h-11 ${ENTER} items-center text-sm text-muted underline decoration-line underline-offset-4 transition-colors hover:text-fg sm:text-base`}
+          style={{ animationDelay: "0.54s" }}
+        >
+          <span>
+            <span className="font-semibold text-gold">
+              {headlineResult.before.rating} → {headlineResult.after.rating} stars
+            </span>{" "}
+            for {headlineResult.client}
+          </span>
+        </a>
       </div>
-
-      <ScrollHint />
     </section>
-  );
-}
-
-function ScrollHint() {
-  return (
-    <div
-      aria-hidden="true"
-      /* Hidden on mobile: a phone user does not need to be told a page
-         scrolls, and it occupied the bottom 60px of the opening screen. */
-      className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-faint sm:flex"
-    >
-      <span className="text-[0.65rem] uppercase tracking-[0.22em]">Scroll</span>
-      <span className="relative h-10 w-px overflow-hidden bg-line">
-        <span className="absolute inset-x-0 top-0 h-4 animate-[float_2.4s_ease-in-out_infinite] bg-linear-to-b from-brand-2 to-transparent" />
-      </span>
-    </div>
   );
 }

@@ -98,6 +98,8 @@ export function ParticleField({ tier }: { tier: GraphicsTier }) {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
   /** Which pair of shapes the attributes currently hold. */
   const loadedPair = useRef(-1);
+  /** Beat position the field is showing, eased toward the scroll position. */
+  const easedBeat = useRef(scrollState.beatFloat);
 
   // Precompute every beat's position buffer once, up front. At these counts
   // it's a few milliseconds total and it makes transitions allocation-free.
@@ -142,7 +144,11 @@ export function ParticleField({ tier }: { tier: GraphicsTier }) {
 
     const dt = Math.min(delta, 0.05); // clamp so a stalled tab doesn't jump
 
-    const beatFloat = scrollState.beatFloat;
+    // Ease toward the scroll position instead of snapping to it. Touch and
+    // trackpad scrolling arrive in uneven steps, and the morph showed each one.
+    easedBeat.current +=
+      (scrollState.beatFloat - easedBeat.current) * (1 - Math.pow(0.0008, dt));
+    const beatFloat = easedBeat.current;
     const from = Math.min(shapes.length - 2, Math.max(0, Math.floor(beatFloat)));
     const mix = Math.min(1, Math.max(0, beatFloat - from));
 

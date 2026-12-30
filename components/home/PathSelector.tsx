@@ -22,22 +22,22 @@ const accents: Record<
 > = {
   brand: {
     card: "from-brand/[0.16] ring-brand/25 hover:ring-brand/50",
-    glow: "bg-brand/25",
+    glow: "[--glow:var(--color-brand)]",
     arrow: "text-brand-soft",
   },
   "brand-2": {
     card: "from-brand-2/[0.14] ring-brand-2/25 hover:ring-brand-2/50",
-    glow: "bg-brand-2/20",
+    glow: "[--glow:var(--color-brand-2)]",
     arrow: "text-brand-2",
   },
   soft: {
     card: "from-brand-soft/[0.12] ring-brand-soft/20 hover:ring-brand-soft/45",
-    glow: "bg-brand-soft/20",
+    glow: "[--glow:var(--color-brand-soft)]",
     arrow: "text-brand-soft",
   },
   featured: {
     card: "from-brand/[0.2] to-brand-2/[0.08] ring-brand/40 hover:ring-brand/70",
-    glow: "bg-brand/30",
+    glow: "[--glow:var(--color-brand)]",
     arrow: "text-brand-2",
   },
 };
@@ -69,7 +69,7 @@ export function PathSelector() {
                   href={`/audit?need=${path.need}`}
                   className={cn(
                     "group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-card)]",
-                    "bg-linear-to-br to-transparent p-6 ring-1 transition-all duration-300",
+                    "bg-linear-to-br to-transparent p-6 ring-1 transition-[translate,box-shadow] duration-300",
                     "hover:-translate-y-1 sm:p-9",
                     accent.card,
                   )}
@@ -77,8 +77,10 @@ export function PathSelector() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full blur-[60px] transition-opacity duration-500",
-                      "opacity-50 group-hover:opacity-90",
+                      "pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full transition-opacity duration-500",
+                      // A gradient, not a blurred circle: same look, no filter to rasterise
+                      // on every scroll frame on a phone.
+                      "bg-[radial-gradient(circle,var(--glow)_0%,transparent_68%)] opacity-20 group-hover:opacity-35",
                       accent.glow,
                     )}
                   />

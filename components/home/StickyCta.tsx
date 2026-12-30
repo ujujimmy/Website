@@ -89,8 +89,8 @@ export function StickyCta() {
       className={[
         "fixed inset-x-0 bottom-0 z-40 md:hidden",
         // pb keeps the bar clear of the iOS home indicator.
-        "border-t border-line bg-ink-2/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3",
-        "backdrop-blur-md transition-transform duration-300 ease-[var(--ease-out-expo)]",
+        "border-t border-line bg-ink-2 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3",
+        "transition-transform duration-300 ease-[var(--ease-out-expo)]",
         visible ? "translate-y-0" : "translate-y-full",
       ].join(" ")}
     >
@@ -101,11 +101,11 @@ export function StickyCta() {
           <span className="text-faint">No call required.</span>
         </p>
         <Link
-          href={brand.primaryCta.href}
+          href={brand.auditCta.href}
           tabIndex={visible ? undefined : -1}
           className="inline-flex h-11 shrink-0 items-center rounded-full bg-linear-to-r from-brand to-brand-2 px-5 text-sm font-semibold text-ink"
         >
-          {brand.primaryCta.label}
+          {brand.auditCta.label}
         </Link>
       </div>
     </div>

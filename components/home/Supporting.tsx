@@ -206,11 +206,15 @@ export function ClosingCta({
                 {sub}
               </p>
               <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <Button href={brand.primaryCta.href} size="lg">
-                  {brand.primaryCta.label}
+                <Button href={brand.auditCta.href} size="lg">
+                  {brand.auditCta.label}
                 </Button>
-                <Button href="/contact" size="lg" variant="secondary">
-                  Book a call instead
+                <Button
+                  href={brand.primaryCta.href}
+                  size="lg"
+                  variant="secondary"
+                >
+                  {brand.primaryCta.label}
                 </Button>
               </div>
             </div>

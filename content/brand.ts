@@ -76,6 +76,9 @@ export const brand = {
     whatsapp: "+91 97736 71272",
     /** wa.me wants the number bare — country code, no +, no spaces. */
     whatsappHref: "https://wa.me/919773671272",
+    /** Opens the chat with the booking request already typed. */
+    whatsappBookingHref:
+      "https://wa.me/919773671272?text=Hi%2C%20I%27d%20like%20to%20book%20a%20free%2015-minute%20call.",
   },
 
   /** Honesty beats hiding it — stated plainly in the footer and About page. */
@@ -106,7 +109,7 @@ export const brand = {
   /** Primary conversion target. Every major CTA points here. */
   primaryCta: {
     label: "Book a free call",
-    href: "/contact",
+    href: "/contact#book",
   },
   /**
    * The low-commitment path, kept one click from every primary CTA.
@@ -119,6 +122,11 @@ export const brand = {
    */
   secondaryCta: {
     label: "Get a free audit instead",
+    href: "/audit",
+  },
+  /** For sections that sell the audit itself: the button delivers the offer. */
+  auditCta: {
+    label: "Get my free audit",
     href: "/audit",
   },
 } as const;

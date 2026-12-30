@@ -8,6 +8,7 @@ import { z } from "zod";
 import { submitAudit } from "@/app/audit/actions";
 import { ButtonEl } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
+import { brand } from "@/content/brand";
 
 /**
  * Mirrors lib/leads.ts's schema for instant client-side feedback. The server
@@ -68,9 +69,33 @@ const steps = [
   { title: "Where do we send it?", fields: ["name", "email", "phone", "country"] },
 ] as const;
 
+const needs = ["reviews", "website", "seo", "everything"] as const;
+
+/** The answers as a WhatsApp message, for when email delivery isn't running. */
+function whatsappHref(v: FormValues) {
+  const text = [
+    "Hi, I'd like the free audit.",
+    `Need: ${serviceOptions.find((o) => o.value === v.service)?.label ?? v.service}`,
+    `Business: ${v.business}`,
+    v.website && `Website: ${v.website}`,
+    v.industry && `Type: ${v.industry}`,
+    `Name: ${v.name}`,
+    `Email: ${v.email}`,
+    v.phone && `Phone: ${v.phone}`,
+    `Country: ${v.country}`,
+    v.notes && `Notes: ${v.notes}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+  return `${brand.contact.whatsappHref}?text=${encodeURIComponent(text)}`;
+}
+
 export function AuditForm({ defaultNeed }: { defaultNeed?: string }) {
   const router = useRouter();
-  const [step, setStep] = useState(0);
+  // Someone who already picked a card or a plan has answered step 1.
+  const [step, setStep] = useState(needs.includes(defaultNeed as never) ? 1 : 0);
+  /** Set when the request was valid but nobody was notified. */
+  const [handoff, setHandoff] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
   // Timing check: bots submit near-instantly.
@@ -89,7 +114,7 @@ export function AuditForm({ defaultNeed }: { defaultNeed?: string }) {
     defaultValues: {
       // Deep-linked from the "which one is you?" cards and the pricing CTAs,
       // so the form opens with the visitor's answer already chosen.
-      service: (["reviews", "website", "seo", "everything"] as const).includes(
+      service: needs.includes(
         defaultNeed as never,
       )
         ? (defaultNeed as FormValues["service"])
@@ -112,13 +137,42 @@ export function AuditForm({ defaultNeed }: { defaultNeed?: string }) {
         ...values,
         startedAt: startedAt.current,
       });
-      if (result.ok) {
+      if (result.ok && !result.delivered) {
+        setHandoff(whatsappHref(values));
+      } else if (result.ok) {
         router.push("/thank-you");
       } else {
         setServerError(result.error);
       }
     });
   };
+
+  if (handoff) {
+    return (
+      <div role="status" className="glass rounded-[var(--radius-card)] p-7 sm:p-9">
+        <h2 className="text-2xl font-semibold">One last tap to send it</h2>
+        <p className="mt-3 text-base leading-relaxed text-muted">
+          Your answers are ready in a WhatsApp message. Press send there and
+          we&apos;ll start on your audit.
+        </p>
+        <a
+          href={handoff}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-linear-to-r from-brand to-brand-2 px-6 text-base font-semibold text-ink"
+        >
+          Send on WhatsApp
+        </a>
+        <button
+          type="button"
+          onClick={() => setHandoff(null)}
+          className="mt-3 min-h-11 w-full text-sm text-muted hover:text-fg"
+        >
+          Change my answers
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form

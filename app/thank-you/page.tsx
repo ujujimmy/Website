@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const next = [
   {
     step: "Now",
-    body: "You'll get an email confirming we've got your details. If it doesn't arrive within a few minutes, check spam — and tell us, because that's worth knowing.",
+    body: "Your details have reached us. There's nothing else you need to do.",
   },
   {
     step: "Within 2 business days",

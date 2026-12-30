@@ -12,12 +12,15 @@ export function PageHero({
   sub,
   breadcrumb,
   children,
+  media,
 }: {
   eyebrow?: string;
   title: string;
   sub?: string;
   breadcrumb?: { name: string; href: string }[];
   children?: React.ReactNode;
+  /** Artwork beside the copy on desktop, below it on mobile. */
+  media?: React.ReactNode;
 }) {
   return (
     <section className="relative pb-16 pt-36 sm:pb-20 sm:pt-44">
@@ -47,6 +50,12 @@ export function PageHero({
           </nav>
         )}
 
+        <div
+          className={
+            media ? "grid items-center gap-12 lg:grid-cols-[1.1fr_1fr]" : undefined
+          }
+        >
+        <div>
         {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
         <h1 className="mt-5 max-w-3xl text-[clamp(2.25rem,5.5vw,3.75rem)] font-semibold leading-[1.06]">
           {title}
@@ -57,6 +66,9 @@ export function PageHero({
           </p>
         )}
         {children && <div className="mt-10">{children}</div>}
+        </div>
+        {media}
+        </div>
       </div>
     </section>
   );

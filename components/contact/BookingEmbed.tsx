@@ -53,13 +53,20 @@ export function BookingEmbed() {
   if (!bookingUrl) {
     return (
       <div className="glass rounded-[var(--radius-card)] p-7 sm:p-9">
-        <h2 className="text-lg font-semibold">Book a call</h2>
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
-          Message us and we&apos;ll find a time that suits you — no
-          back-and-forth across timezones. Calls run {brand.hours}.
+        <h2 className="text-2xl font-semibold">Book a free call</h2>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
+          Send us a WhatsApp message with a day and time that suits you, and
+          we&apos;ll confirm it. The call is free and takes 15 minutes. Calls
+          run {brand.hours}.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button href={brand.contact.whatsappHref}>Message on WhatsApp</Button>
+          <Button
+            href={brand.contact.whatsappBookingHref}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Book on WhatsApp
+          </Button>
           <Button href={`mailto:${brand.contact.email}`} variant="secondary">
             Email us
           </Button>
@@ -70,8 +77,8 @@ export function BookingEmbed() {
 
   return (
     <div className="glass rounded-[var(--radius-card)] p-7 sm:p-9">
-      <h2 className="text-lg font-semibold">Book a call</h2>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+      <h2 className="text-2xl font-semibold">Book a free call</h2>
+      <p className="mt-3 max-w-xl text-base leading-relaxed text-muted">
         Pick a time that suits you and it lands in both our calendars — no
         back-and-forth across timezones. Times show in your own timezone, and
         calls run {brand.hours}.

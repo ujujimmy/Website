@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 16,
   className,
   as = "div",
 }: {
@@ -37,8 +37,8 @@ export function Reveal({
       className={cn("reveal", className)}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
     >
       {children}
     </MotionTag>
@@ -107,10 +107,12 @@ export function RevealPhrase({
   delay?: number;
 }) {
   return (
-    <span className="inline-block overflow-hidden align-bottom">
+    // The padding/negative-margin pair makes room for descenders, which the
+    // clip was cutting off at tight headline line-heights.
+    <span className="-mb-[0.18em] inline-block overflow-hidden pb-[0.18em] align-bottom">
       <span
         className={cn(
-          "inline-block animate-[word-up_0.62s_cubic-bezier(0.16,1,0.3,1)_both]",
+          "-mb-[0.18em] inline-block pb-[0.18em] animate-[word-up_0.62s_cubic-bezier(0.16,1,0.3,1)_both]",
           className,
         )}
         style={{ animationDelay: `${delay}s` }}

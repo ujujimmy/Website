@@ -47,9 +47,9 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-500",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled
-          ? "border-b border-line/70 bg-ink/80 backdrop-blur-xl"
+          ? "border-b border-line/70 bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-xl"
           : "border-b border-transparent",
       )}
     >
@@ -144,7 +144,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!menuOpen}
-        className="border-t border-line bg-ink/95 backdrop-blur-xl lg:hidden"
+        className="border-t border-line bg-ink lg:hidden"
       >
         <nav aria-label="Mobile" className="container-page py-6">
           <ul className="flex flex-col gap-1">

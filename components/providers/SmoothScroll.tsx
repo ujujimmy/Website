@@ -19,10 +19,12 @@ export function SmoothScroll() {
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Interpolation rather than a fixed duration: each wheel tick blends
+      // into the last instead of restarting a 1.1s ease.
+      lerp: 0.11,
       smoothWheel: true,
-      touchMultiplier: 1.6,
+      // Without this, in-page links jump while everything else glides.
+      anchors: { offset: -88 },
     });
 
     let frame: number;

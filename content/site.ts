@@ -87,7 +87,7 @@ export const homeCopy = {
     // The LCP element. On a 390px screen anything longer than two lines
     // pushes the buttons below the fold, which is the one thing this
     // section exists to avoid.
-    sub: "Your next customer compares you to three competitors in about eleven seconds. We make sure that comparison ends with you.",
+    sub: "Customers check your reviews, your website and your ranking first. We make all three win.",
     // Says what the call costs and what it commits you to, because that is
     // the objection standing between reading the button and pressing it.
     note: "Free 15-minute call. No pitch, no obligation.",

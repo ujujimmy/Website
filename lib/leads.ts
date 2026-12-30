@@ -73,12 +73,12 @@ async function persist(lead: Lead) {
  * TODO(email): set RESEND_API_KEY and LEAD_NOTIFY_EMAIL in the environment.
  * Without a key this no-ops and logs, so local development works unconfigured.
  */
-async function notify(lead: Lead) {
+async function notify(lead: Lead): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.LEAD_NOTIFY_EMAIL;
   if (!key || !to) {
     console.info("[leads] email skipped (RESEND_API_KEY/LEAD_NOTIFY_EMAIL unset):", lead.email);
-    return;
+    return false;
   }
 
   const lines = [
@@ -115,14 +115,23 @@ async function notify(lead: Lead) {
         text: lines.join("\n"),
       }),
     });
-    if (!res.ok) console.error("[leads] resend error:", res.status, await res.text());
+    if (!res.ok) {
+      console.error("[leads] resend error:", res.status, await res.text());
+      return false;
+    }
+    return true;
   } catch (err) {
     console.error("[leads] notify failed:", err);
+    return false;
   }
 }
 
 export type SaveResult =
-  | { ok: true }
+  /**
+   * `delivered` is false when nobody was notified. The form must then hand the
+   * visitor another route instead of a thank-you page for a lead that is gone.
+   */
+  | { ok: true; delivered: boolean }
   | { ok: false; error: string; fieldErrors?: Record<string, string[]> };
 
 export async function saveLead(
@@ -141,11 +150,11 @@ export async function saveLead(
   const { company_website, startedAt, ...data } = parsed.data;
 
   // Honeypot: a real user never fills a visually hidden field.
-  if (company_website) return { ok: true }; // silently discard
+  if (company_website) return { ok: true, delivered: true }; // silently discard
 
   // Timing check: humans take more than ~3s to complete a 3-step form.
   if (startedAt && Date.now() - startedAt < 3000) {
-    return { ok: true }; // silently discard
+    return { ok: true, delivered: true }; // silently discard
   }
 
   const lead: Lead = {
@@ -155,6 +164,6 @@ export async function saveLead(
     source,
   };
 
-  await Promise.all([persist(lead), notify(lead)]);
-  return { ok: true };
+  const [, delivered] = await Promise.all([persist(lead), notify(lead)]);
+  return { ok: true, delivered };
 }

@@ -4,7 +4,6 @@ import { brand } from "@/content/brand";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Scene } from "@/components/three/Scene";
-import { Intro } from "@/components/layout/Intro";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationLd, websiteLd } from "@/lib/seo";
@@ -70,18 +69,10 @@ export default function RootLayout({
     // motion-driven scroll reveals visible instead of leaving the page blank.
     <html lang="en" className={`no-js ${inter.variable} ${sora.variable}`}>
       <head>
-        {/*
-          Runs before first paint. Removes the no-js guard, and — when this
-          visitor has already seen the intro in this session — stamps
-          `intro-done` so the panel is hidden by CSS immediately rather than
-          flashing on every navigation and refresh.
-        */}
+        {/* Runs before first paint and removes the no-js guard. */}
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              `document.documentElement.classList.remove('no-js');` +
-              `try{if(sessionStorage.getItem('nb:intro')==='1')` +
-              `document.documentElement.classList.add('intro-done')}catch(e){}`,
+            __html: `document.documentElement.classList.remove('no-js');`,
           }}
         />
       </head>
@@ -89,8 +80,6 @@ export default function RootLayout({
         <a href="#main" className="sr-only-focusable glass px-4 py-2 text-sm">
           Skip to content
         </a>
-
-        <Intro />
 
         {/* One persistent background layer for the whole site. */}
         <Scene />

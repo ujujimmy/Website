@@ -31,7 +31,13 @@ export default function ContactPage() {
         ]}
       />
 
-      <Section className="pt-4">
+      <Section className="pt-4 sm:pt-4">
+        {/* First, because every "Book a free call" button on the site lands
+            here. */}
+        <div id="book" className="container-page mb-8 scroll-mt-28">
+          <BookingEmbed />
+        </div>
+
         {/* Three cards today, four once a phone line exists — the column
             count follows so neither case leaves an orphan on its own row. */}
         <div
@@ -110,14 +116,6 @@ export default function ContactPage() {
               </div>
             </Reveal>
           )}
-        </div>
-
-        {/* Below the audit CTA on purpose — the audit converts colder
-            traffic, booking suits people who are already interested. */}
-        <div className="container-page mt-12">
-          <Reveal>
-            <BookingEmbed />
-          </Reveal>
         </div>
 
         <div className="container-page mt-12">

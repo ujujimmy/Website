@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Beat } from "./Beat";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,6 +8,8 @@ import { Button } from "@/components/ui/Button";
 import { homeCopy } from "@/content/site";
 import { services } from "@/content/services";
 import { brand } from "@/content/brand";
+import { serviceVisuals } from "@/content/visuals";
+import { RankVisual } from "./RankVisual";
 
 /** BEAT 1 — the invisible loss. */
 export function ProblemBeat() {
@@ -104,7 +107,7 @@ function ServiceDetail({
           href={`/services/${service.slug}`}
           className="mt-6 inline-flex min-h-11 items-center gap-2 text-base font-medium text-fg transition-colors hover:text-brand-2"
         >
-          How {service.name.toLowerCase()} works
+          How our {service.name} service works
           <svg viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-[2]" aria-hidden="true">
             <path d="M4 10h11M11 5.5L15.5 10 11 14.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -133,6 +136,8 @@ export function ServiceBeat({
   const service = services.find((s) => s.slug === slug);
   if (!service) return null;
 
+  const visual = serviceVisuals[service.slug];
+
   const accentClass =
     service.accent === "gold"
       ? "text-gold"
@@ -155,6 +160,22 @@ export function ServiceBeat({
           {service.heading}
         </h2>
       </Reveal>
+
+      {/* Mobile artwork. On desktop the particle shape fills this role, in the
+          half of the screen the copy leaves clear. */}
+      <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-[var(--radius-card)] border border-line bg-ink md:hidden">
+        {visual ? (
+          <Image
+            src={visual.src}
+            alt={visual.alt}
+            fill
+            sizes="(min-width: 768px) 1px, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <RankVisual />
+        )}
+      </div>
 
       {/* Mobile: the detail, closed by default. */}
       <details className="group mt-3 border-b border-line md:hidden">
@@ -279,22 +300,22 @@ export function AuditBeat() {
             cost 72px in a section that is already the page's main CTA. */}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:mt-10 sm:gap-4">
           <Button
-            href={brand.primaryCta.href}
+            href={brand.auditCta.href}
             size="md"
             className="sm:h-14 sm:px-8 sm:text-base"
           >
-            {brand.primaryCta.label}
+            {brand.auditCta.label}
             <svg viewBox="0 0 20 20" className="h-4 w-4 fill-none stroke-current stroke-[2]" aria-hidden="true">
               <path d="M4 10h11M11 5.5L15.5 10 11 14.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Button>
           <Button
-            href="/contact"
+            href={brand.primaryCta.href}
             size="md"
             variant="secondary"
             className="sm:h-14 sm:px-8 sm:text-base"
           >
-            Or just talk to us
+            {brand.primaryCta.label}
           </Button>
         </div>
       </Reveal>

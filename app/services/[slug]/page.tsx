@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { services, serviceBySlug } from "@/content/services";
+import { serviceVisuals } from "@/content/visuals";
+import { RankVisual } from "@/components/home/RankVisual";
 import { brand } from "@/content/brand";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section, SectionHeading } from "@/components/ui/Section";
@@ -46,6 +49,7 @@ export default async function ServicePage({
   const service = serviceBySlug(slug);
   if (!service) notFound();
 
+  const visual = serviceVisuals[service.slug];
   const others = services.filter((s) => s.slug !== service.slug);
 
   return (
@@ -59,6 +63,21 @@ export default async function ServicePage({
           { name: "Services", href: "/services" },
           { name: service.name, href: `/services/${service.slug}` },
         ]}
+        media={
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-line bg-ink">
+            {visual ? (
+              <Image
+                src={visual.src}
+                alt={visual.alt}
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            ) : (
+              <RankVisual />
+            )}
+          </div>
+        }
       >
         <div className="flex flex-col gap-4 sm:flex-row">
           <Button href={brand.primaryCta.href} size="lg">

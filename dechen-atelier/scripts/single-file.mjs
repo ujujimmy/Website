@@ -134,6 +134,10 @@ const imageMap = {};
 for (const p of imagePaths) imageMap[p] = await dataUri(p);
 for (const p of imagePaths) shell = shell.replaceAll(`src="${p}"`, `data-img="${p}"`);
 
+for (const p of new Set([...shell.matchAll(/srcset="(\/img\/[^"\\]+)"/gi)].map((m) => m[1]))) {
+  shell = shell.replaceAll(new RegExp(`srcset="${escapeRe(p)}"`, "gi"), `srcset="${await dataUri(p)}"`);
+}
+
 /* ---- drop the framework, keep the behaviour ------------------------------ */
 shell = shell
   .replace(/<script[^>]*src="[^"]*"[^>]*><\/script>/g, "")
@@ -144,6 +148,7 @@ shell = shell
 const siteJs = await readFile("public/site.js", "utf8");
 shell = shell
   .replaceAll('data-src="/video/hero.mp4"', 'data-src="hero.mp4"')
+  .replaceAll('data-tall="/video/hero-tall.mp4"', 'data-tall="hero-tall.mp4"')
   .replace(/(<body[^>]*>)/, "$1<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');setTimeout(function(){document.documentElement.classList.add('ready')},5000)</script>");
 
 const runtime = `

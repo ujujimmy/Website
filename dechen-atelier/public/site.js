@@ -37,7 +37,7 @@
     if (calm || (c && c.saveData)) return;
     v.muted = true;
     v.addEventListener('playing', function () { v.setAttribute('data-playing', ''); }, { once: true });
-    v.src = v.dataset.src;
+    v.src = matchMedia('(max-aspect-ratio: 3/4)').matches ? v.dataset.tall : v.dataset.src;
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }

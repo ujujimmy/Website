@@ -3,7 +3,7 @@ import { artists, images, type ImageKey } from "@/content/images";
 import { tiers, type TierId } from "@/content/tiers";
 import { formatAmount } from "@/lib/price";
 
-const people = { top: "3 artists", creative: "2 artists", director: "Dechen herself" };
+const people = { top: "4 artists", creative: "2 artists", director: "Dechen herself" };
 
 /** The people you would be choosing, side by side. */
 function Faces({ tier, large = false }: { tier: TierId; large?: boolean }) {

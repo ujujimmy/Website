@@ -76,6 +76,9 @@ export const images = {
   topTwoSmall: img("top-2-s", 320, 400, "A Top Artist with swept-back, highlighted hair"),
   topThree: img("top-3", 720, 900, "A Top Artist with a goatee and textured dark hair"),
   topThreeSmall: img("top-3-s", 320, 400, "A Top Artist with a goatee and textured dark hair"),
+  topFour: img("top-4", 720, 900, "A Top Artist with long, straight brown hair"),
+  topFourSmall: img("top-4-s", 320, 400, "A Top Artist with long, straight brown hair"),
+  assistant: img("assistant", 720, 900, "The salon's hair and beauty assistant, smiling, with shoulder-length highlighted hair"),
   artistOne: img("artist-1", 720, 900, "A Creative Artist with textured black hair"),
   artistOneSmall: img("artist-1-s", 320, 400, "A Creative Artist with textured black hair"),
   artistTwo: img("artist-2", 720, 900, "A Creative Artist with a short beard and red-brown highlights"),
@@ -270,7 +273,7 @@ export const chapterDetail: Record<Chapter["slug"], ImageKey> = {
 
 /** Who stands behind each stylist level. */
 export const artists = {
-  top: ["topOne", "topTwo", "topThree"],
+  top: ["topOne", "topTwo", "topThree", "topFour"],
   creative: ["artistOne", "artistTwo"],
   director: ["director"],
 } as const satisfies Record<string, readonly ImageKey[]>;

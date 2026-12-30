@@ -58,6 +58,15 @@ export default function TeamPage() {
             </article>
           );
         })}
+
+        <Reveal className="assistant">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={images.assistant.src} alt={images.assistant.alt} width={images.assistant.width} height={images.assistant.height} loading="lazy" decoding="async" />
+          <div>
+            <h2>Hair and Beauty Assistant</h2>
+            <p className="mt-3 text-muted">Working alongside our artists.</p>
+          </div>
+        </Reveal>
       </div>
 
       <section className="bg-pink">

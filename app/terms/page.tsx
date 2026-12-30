@@ -21,8 +21,8 @@ export default function TermsPage() {
           body: (
             <p>
               These terms are between you, the business buying a plan, and{" "}
-              {business.name}, run by {business.owner} (&ldquo;we&rdquo; and
-              &ldquo;us&rdquo; on this page).
+              {business.name}, run by {business.owner}{" "}
+              (&ldquo;we&rdquo; and &ldquo;us&rdquo; on this page).
             </p>
           ),
         },

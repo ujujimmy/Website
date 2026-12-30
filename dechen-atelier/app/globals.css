@@ -744,6 +744,11 @@ footer.on-ink { background: var(--color-paper-2); border-top: 1px solid var(--co
 .js:not(.ready) .hero-media { transform: scale(1.12); }
 .hero-media img { width: 100%; height: 100%; }
 .hero-media img, .hero-media video { object-fit: cover; object-position: 50% 25%; }
+/* One slow camera push on a still photograph, there and back. */
+.hero-media picture { animation: push-in 16s ease-in-out 1.5s infinite alternate; transform-origin: 50% 35%; will-change: transform; }
+@media (min-width: 48rem) and (min-aspect-ratio: 3/4) { .hero-media picture { transform-origin: 72% 40%; } }
+@keyframes push-in { to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .hero-media picture { animation: none; } }
 .hero video { opacity: 0; transition: opacity 0.6s ease; }
 .hero video[data-playing] { opacity: 1; }
 .hero::after {

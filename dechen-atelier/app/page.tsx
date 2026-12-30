@@ -56,7 +56,6 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={film.src} alt={film.alt} width={film.width} height={film.height} fetchPriority="high" />
           </picture>
-          <video data-src="/video/hero.mp4" data-tall="/video/hero-tall.mp4" loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         </div>
         <div className="gutter hero-text">
           <h1>

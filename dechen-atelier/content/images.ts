@@ -37,7 +37,7 @@ export const images = {
      GENERATED with Higgsfield, not photographs of clients, staff or the salon.
      The lookbook says so in its introduction. Never caption one as DECHEN's own
      work; replace them with real photographs as those arrive. */
-  film: img("hero-bow", 1920, 1080, "A woman with long dark waves and a gold satin bow against a baby pink backdrop"),
+  film: img("hero-bow", 1600, 900, "A woman with long dark waves and a gold satin bow against a baby pink backdrop"),
   newBalayage: img("new-balayage", 1000, 1250, "Balayage waves from espresso roots to honey ends, seen from behind"),
   newAsh: img("new-ash", 1000, 1250, "Ash milk tea hair in soft layered waves with a curtain fringe"),
   newGloss: img("new-gloss", 1000, 1250, "Even chocolate-brown global color in a soft blowout"),

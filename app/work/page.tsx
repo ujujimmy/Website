@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { caseStudies, testimonials } from "@/content/proof";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/ui/Section";
@@ -22,7 +23,7 @@ export default function WorkPage() {
       <PageHero
         eyebrow="Work"
         title="What changed, and by how much."
-        sub="Real clients, real numbers — and where a campaign's numbers weren't recorded, we say so instead of inventing one. Every listing below is public, so you can check any of it yourself."
+        sub="Real clients, real numbers — and where a campaign's numbers weren't recorded, we say so instead of inventing one. Everything below is public, so you can check any of it yourself."
         breadcrumb={[
           { name: "Home", href: "/" },
           { name: "Work", href: "/work" },
@@ -84,7 +85,11 @@ export default function WorkPage() {
 
                   <div className="rounded-2xl border border-line bg-ink-2/70 p-7">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-faint">
-                      {study.results.length > 0 ? "Results" : "Check it yourself"}
+                      {study.website
+                        ? "The website"
+                        : study.results.length > 0
+                          ? "Results"
+                          : "Check it yourself"}
                     </h3>
                     {study.results.length === 0 && (
                       <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -108,6 +113,24 @@ export default function WorkPage() {
                         </div>
                       ))}
                     </dl>
+                    {study.website && (
+                      <a
+                        href={study.website.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-7 block text-base font-medium text-brand-2 underline underline-offset-4"
+                      >
+                        <Image
+                          src={study.website.image}
+                          alt={study.website.alt}
+                          width={1370}
+                          height={770}
+                          sizes="(min-width: 1024px) 420px, 100vw"
+                          className="mb-4 h-auto w-full rounded-xl border border-line"
+                        />
+                        Visit {study.website.label}
+                      </a>
+                    )}
                     {study.results.length > 0 && study.verifiable && (
                       <p className="mt-7 border-t border-line pt-5 text-xs leading-relaxed text-faint">
                         {study.verifiable}

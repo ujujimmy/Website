@@ -35,7 +35,7 @@ export const lighthouse = {
  * Trust bar figures.
  *
  * Only claims that can be backed up. There is deliberately no "150+ clients"
- * here — three named clients is what exists today, and an inflated number is
+ * here — a few named clients is what exists today, and an inflated number is
  * exactly what a prospect checks first.
  *
  * TODO(proof): as more work lands, add it here. If you can evidence a total
@@ -78,8 +78,7 @@ export const headlineResult = {
 /** Real client names, shown as a simple wordmark row. */
 export const clientLogos = [
   "Gangnam Korean Restaurant",
-  "Sopa Himalayan Kitchen",
-  "Dachen Salon",
+  "TopKwaliteitBouw",
 ];
 
 export type Testimonial = {
@@ -113,6 +112,8 @@ export type CaseStudy = {
   services: string[];
   /** Shown as a "check it yourself" prompt where results are public. */
   verifiable?: string;
+  /** A site we built. Shown as a screenshot that links to the live page. */
+  website?: { url: string; label: string; image: string; alt: string };
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -138,40 +139,31 @@ export const caseStudies: CaseStudy[] = [
     verifiable: "Search the restaurant on Google Maps and see the rating and review count for yourself.",
   },
   {
-    slug: "sopa-himalayan-kitchen",
-    client: "Sopa Himalayan Kitchen",
-    industry: "Restaurant",
-    location: "Majnu-ka-Tilla, Delhi",
+    slug: "topkwaliteitbouw",
+    client: "TopKwaliteitBouw",
+    industry: "Renovation & construction",
+    location: "Antwerp, Belgium",
     challenge:
-      "Strong food and steady regulars, but a review count that badly understated how many people the kitchen actually makes happy.",
+      "A renovation company that does everything from demolition to painting needed one website that shows all of it and makes asking for a quote easy.",
     approach: [
-      "Google Business Profile cleaned up and completed",
-      "A repeatable review request routine the staff could actually keep up with",
-      "Ongoing review responses in the restaurant's own voice",
+      "A separate page for each service, so people searching for one job land on the right one",
+      "Before-and-after sliders built from the company's own project photos",
+      "A quote form that goes straight to WhatsApp or email",
+      "The full site in Dutch, with an English version",
     ],
-    // No invented metrics: the campaign's numbers weren't recorded.
-    // TODO(proof): add before/after rating and review count when available.
-    results: [],
-    duration: "Ongoing",
-    services: ["Google Reviews"],
-    verifiable: "Their Google listing is public — the review activity speaks for itself.",
-  },
-  {
-    slug: "dachen-salon",
-    client: "Dachen Salon",
-    industry: "Hair & beauty",
-    location: "Delhi, India",
-    challenge:
-      "No proper website. Customers looking for the salon online found no clear way to see services or get in touch.",
-    approach: [
-      "Built a fast, mobile-first website around one action: getting in touch",
-      "Services and pricing laid out plainly instead of buried",
-      "Structured so the salon shows up properly in local search",
+    // Counted on the live site, not estimated.
+    results: [
+      { value: "17", label: "Service pages, one per type of work" },
+      { value: "2", label: "Languages: Dutch and English" },
     ],
-    // TODO(proof): add load time, traffic or enquiry numbers if measured.
-    results: [],
-    duration: "Completed",
+    duration: "Live",
     services: ["Web Design"],
+    website: {
+      url: "https://topkwaliteitbouw.com",
+      label: "topkwaliteitbouw.com",
+      image: "/work/topkwaliteitbouw.jpg",
+      alt: "TopKwaliteitBouw homepage with a finished kitchen and a free quote button",
+    },
   },
 ];
 

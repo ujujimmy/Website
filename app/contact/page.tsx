@@ -125,13 +125,13 @@ export default function ContactPage() {
                 Where we are, plainly
               </h2>
               <p className="mt-3 max-w-3xl">
-                We&apos;re a small team based in Delhi. Our clients are here
-                today, and we&apos;re set up to work with businesses in the
+                We&apos;re a small team based in Delhi. Our clients are in
+                Delhi and Belgium today, and we&apos;re set up to work with businesses in the
                 United States, Canada and the United Kingdom — calls happen on
                 your clock, {brand.hours}. We put everything in writing so
                 nothing depends on catching someone at the right moment, and
-                every result we claim is on a public Google listing you can
-                check yourself.
+                every result we claim is public, so you can check it
+                yourself.
               </p>
             </div>
           </Reveal>

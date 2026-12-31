@@ -107,7 +107,7 @@ export const locations: Location[] = [
     faqs: [
       {
         q: "Have you actually done this in Delhi?",
-        a: "Yes — this is our home market. Gangnam Korean Restaurant went from 3.9 to 4.4 stars with over 1,800 reviews generated, and we work with Sopa Himalayan Kitchen in Majnu-ka-Tilla. Both listings are public, so you can check the numbers rather than take our word for them.",
+        a: "Yes — this is our home market. Gangnam Korean Restaurant went from 3.9 to 4.4 stars with over 1,800 reviews generated. The listing is public, so you can check the numbers rather than take our word for them.",
       },
       {
         q: "Does this work if most of my orders come through delivery apps?",

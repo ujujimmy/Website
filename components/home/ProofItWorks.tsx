@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Image from "next/image";
 import { headlineResult, caseStudies } from "@/content/proof";
 import { Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -97,9 +97,8 @@ function RatingBlock({
  * This absorbed the old "Selected work" grid. That grid re-printed Gangnam's
  * 3.9 → 4.4 and 1,800+ a second time, a few hundred pixels below the panel
  * that already showed them at full size — which reads as padding rather than
- * evidence. The headline campaign now appears once, and the other two clients
- * sit under it as what they actually are: real names you can look up, with no
- * recorded numbers to show.
+ * evidence. The headline campaign now appears once, and the website work sits
+ * under it as a screenshot that opens the live site.
  */
 export function ProofItWorks() {
   const r = headlineResult;
@@ -189,48 +188,65 @@ export function ProofItWorks() {
           </div>
         </Reveal>
 
-        {/*
-          The other two clients. No invented metrics — where a campaign's
-          numbers weren't recorded, the services are shown instead, and the
-          copy says plainly that's why.
-        */}
-        {/*
-          Two tiles on mobile, full cards from `sm` up. The challenge
-          paragraph is desktop-only: on a phone these two are a "who else"
-          check, not a read, and the full write-up is one tap away on /work.
-        */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-6">
-          {others.map((study, i) => (
-            <Reveal key={study.slug} delay={i * 0.08}>
-              <Link
-                href={`/work#${study.slug}`}
-                className="glass group flex h-full flex-col rounded-[var(--radius-card)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-soft/40 sm:p-7"
-              >
+        {/* The other work: a site the visitor can open and judge for themselves. */}
+        {others.map((study) => (
+          <Reveal key={study.slug}>
+            <article className="glass mt-6 grid overflow-hidden rounded-[2rem] md:grid-cols-[1.25fr_1fr]">
+              {study.website && (
+                <a
+                  href={study.website.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Open the ${study.client} website`}
+                  className="group relative block aspect-[16/9] overflow-hidden border-b border-line md:aspect-auto md:min-h-[20rem] md:border-b-0 md:border-r"
+                >
+                  <Image
+                    src={study.website.image}
+                    alt={study.website.alt}
+                    fill
+                    sizes="(min-width: 768px) 680px, 100vw"
+                    className="object-cover object-left-top transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.03]"
+                  />
+                </a>
+              )}
+              <div className="flex flex-col p-6 sm:p-9">
                 <p className="text-xs uppercase tracking-[0.14em] text-faint">
-                  {study.industry}
-                  <span className="hidden sm:inline"> · {study.location}</span>
+                  {study.industry} · {study.location}
                 </p>
-                <h3 className="mt-2 text-lg font-semibold transition-colors group-hover:text-brand-2 sm:mt-3">
-                  {study.client}
-                </h3>
-                <p className="mt-3 hidden grow text-base leading-relaxed text-muted sm:block">
+                <h3 className="mt-3 text-2xl font-semibold">{study.client}</h3>
+                <p className="mt-3 text-base leading-relaxed text-muted">
                   {study.challenge}
                 </p>
-                <p className="mt-4 border-t border-line pt-4 text-xs uppercase tracking-[0.14em] text-faint sm:mt-6 sm:pt-5">
-                  {study.services.join(" · ")}
-                </p>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+                <dl className="mt-6 flex flex-col gap-2 border-t border-line pt-5">
+                  {study.results.map((result) => (
+                    <div key={result.label} className="flex items-baseline gap-3">
+                      <dd className="min-w-8 text-xl font-semibold tabular-nums text-brand-2">
+                        {result.value}
+                      </dd>
+                      <dt className="order-last text-sm text-muted">
+                        {result.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
+                {study.website && (
+                  <Button
+                    href={study.website.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="secondary"
+                    className="mt-7 self-start"
+                  >
+                    Visit {study.website.label}
+                  </Button>
+                )}
+              </div>
+            </article>
+          </Reveal>
+        ))}
 
         <Reveal>
-          <div className="mt-8 flex flex-col items-center gap-4 text-center">
-            <p className="max-w-2xl text-base leading-relaxed text-faint">
-              We didn&apos;t record before-and-after numbers on these two.
-              Rather than estimate them, we&apos;ve left them blank — the
-              listings are public either way.
-            </p>
+          <div className="mt-8 flex justify-center">
             <Button href="/work" variant="secondary" size="sm">
               All case studies
             </Button>

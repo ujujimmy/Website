@@ -54,7 +54,7 @@ export default function AboutPage() {
           />
           <div className="flex flex-col gap-5 text-lg leading-relaxed text-muted">
             <p>
-              We're based in Delhi, and that's where our clients are today.
+              We're based in Delhi, and our clients today are in Delhi and Belgium.
               We're set up to work with businesses in the United States, Canada
               and the United Kingdom. You were going to wonder about it, so
               let's deal with it directly.

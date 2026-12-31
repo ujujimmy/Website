@@ -114,9 +114,9 @@ export const homeCopy = {
   global: {
     eyebrow: "Where we work",
     headline: "Based in Delhi. Set up for your timezone.",
-    sub: "We keep US, Canadian and UK hours. Our clients are in Delhi today, and their results are public — you can check every claim on this site in about a minute.",
+    sub: "We keep US, Canadian and UK hours. Our clients today are in Delhi and Belgium, and their results are public — you can check every claim on this site in about a minute.",
     markers: [
-      { label: "Delhi, India", detail: "Where we are, and where our clients are today" },
+      { label: "Delhi, India", detail: "Where we are based" },
       { label: "United States", detail: "ET & PT hours covered" },
       { label: "Canada", detail: "ET & MT hours covered" },
       { label: "United Kingdom", detail: "GMT hours covered" },

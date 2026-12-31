@@ -85,8 +85,8 @@ export const brand = {
   hours: "Mon–Fri, 9am–6pm ET / 6am–3pm PT",
   /**
    * This read "Remote-first · Serving US · Canada · UK · India", which
-   * implies a client base in four countries. There are three clients and
-   * all of them are in Delhi. The rest of the site already says this
+   * implies a client base in four countries. The clients named
+   * on the site are in Delhi and Belgium. The rest of the site already says this
    * plainly — "Based in Delhi. Set up for your timezone." — so the footer
    * now matches instead of quietly contradicting it.
    */

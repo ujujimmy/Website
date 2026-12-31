@@ -17,7 +17,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "You're based overseas. Why does that work for me?",
-    a: "It means you get senior work at a fraction of a US agency's rate, because our costs are lower — not because the work is thinner. We keep US Eastern and Pacific hours for calls and communicate in writing so nothing gets lost. Our clients today are in Delhi, and we would rather tell you that than pretend otherwise — their listings are public, so you can check the rating and review counts we claim in about a minute. That is the whole point: you never have to take our word for anything.",
+    a: "It means you get senior work at a fraction of a US agency's rate, because our costs are lower — not because the work is thinner. We keep US Eastern and Pacific hours for calls and communicate in writing so nothing gets lost. Our clients today are in Delhi and Belgium, and we would rather tell you that than pretend otherwise. Their listings and websites are public, so you can check what we claim in about a minute. That is the whole point: you never have to take our word for anything.",
   },
   {
     q: "Am I locked into a contract?",
@@ -37,6 +37,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Which industries do you work with?",
-    a: "Our own track record is strongest in hospitality and personal care — restaurants and a salon, all in Delhi. The approach applies to any local business where reviews and local search drive the buying decision: dental and medical practices, home services, med spas, veterinary clinics. If we have not worked in your exact trade we will say so rather than pretend otherwise."
+    a: "So far, a restaurant in Delhi and a renovation company in Belgium. The approach applies to any local business where reviews and local search drive the buying decision: dental and medical practices, home services, med spas, veterinary clinics. If we have not worked in your exact trade we will say so rather than pretend otherwise."
   },
 ];
